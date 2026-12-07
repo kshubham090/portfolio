@@ -82,6 +82,14 @@ When changing this UI, check product/view switching, frame restart, desktop/narr
 
 The repository is configured for Vercel. Review a preview deployment before merging website changes into the production branch. API credentials belong in deployment configuration and must not be committed.
 
+### LifeAtlas pitch preview
+
+`/for-lifeatlas` serves an independent LifeAtlas homepage redesign as a standalone static document. It includes a welcome notice with Agree and proceed and a Decline link back to the portfolio. The page, slash alias, direct HTML and nested assets send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; HTML repeats the directive. This public preview is absent from navigation, sitemap and `llms.txt`.
+
+`public/for-lifeatlas/` contains the frozen 7 December 2026 Vite build and its isolated assets, copied unchanged from the LifeAtlas redesign project. Its Vite base is `/for-lifeatlas/`. Replace the whole directory with a reviewed build when updating it; do not mix hashed assets from different builds. The portfolio build copies these files without importing their JavaScript, styles or dependencies into the portfolio application. Exact Vercel rewrites precede the portfolio fallback.
+
+For updates, check both entry aliases, direct HTML, query/hash navigation, asset and font responses, the notice actions, and phone/desktop layouts. Verify the Vercel response headers on a deployment; the local Vite server does not apply `vercel.json`.
+
 ## Sixty: unlisted Java DSA study guide
 
 `/sixty` is a directly accessible study page with no password or login. It is intentionally absent from the portfolio navigation and sitemap. The page and its `/sixty/` and `/sixty.html` aliases send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; the HTML repeats the directive for robots and Googlebot. This is search-indexing guidance, not access control. Known search crawlers can fetch the page and see the directive; adding a robots.txt crawl block would prevent that.

@@ -6,6 +6,18 @@
   ],
   "headers": [
     {
+      "source": "/for-lifeatlas",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
+      "source": "/for-lifeatlas/(.*)",
+      "headers": [
+        { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" }
+      ]
+    },
+    {
       "source": "/sixty",
       "headers": [
         { "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive, nosnippet" },
@@ -38,6 +50,8 @@
     { "source": "/prep", "destination": "/api/prep" },
     { "source": "/sixty", "destination": "/sixty.html" },
     { "source": "/sixty/", "destination": "/sixty.html" },
+    { "source": "/for-lifeatlas", "destination": "/for-lifeatlas/index.html" },
+    { "source": "/for-lifeatlas/", "destination": "/for-lifeatlas/index.html" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }
