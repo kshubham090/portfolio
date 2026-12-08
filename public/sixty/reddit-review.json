@@ -1,0 +1,1127 @@
+{
+  "reviewedAt": "2026-12-08",
+  "method": "One focused Google query, 12 result pages, 112 distinct Reddit thread URLs. Posts and available loaded comments inspected. No exhaustive comment expansion; not a random or representative sample. Crossposts and context-only discussions are labeled. Self-reported outcomes are not authenticated offers.",
+  "count": 112,
+  "threads": [
+    {
+      "id": "1ezvc5v",
+      "title": "Got selected for specialist programmer role at Infosys, how ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1ezvc5v/got_selected_for_specialist_programmer_role_at/",
+      "postedAt": "2024-08-24T03:00:25.048Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1um7c5b",
+      "title": "How are Infosys Specialist Programmer L1, L2 and L3 ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1um7c5b/how_are_infosys_specialist_programmer_l1_l2_and/",
+      "postedAt": "2026-07-03T07:09:03.649Z",
+      "access": "Post and available comments read",
+      "category": "Drive format discussion",
+      "summary": "Posted campus drive information describes three questions in 180 minutes and pay levels; candidate-provided JD, not independently verified by Infosys.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ppkpnw",
+      "title": "Selected for Infosys Specialist Programmer (10 LPA). My ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1ppkpnw/selected_for_infosys_specialist_programmer_10_lpa/",
+      "postedAt": "2025-12-18T07:17:58.272Z",
+      "access": "Post and available comments read",
+      "category": "Selection/blog summary",
+      "summary": "Self-reported SP 10 LPA selection; trie/stack/whiteboard summary. External Medium article not reviewed; related crossposts grouped.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ws79ld",
+      "title": "Selected for Infosys Specialist Programmer L1",
+      "url": "https://www.reddit.com/r/infosys/comments/1ws79ld/selected_for_infosys_specialist_programmer_l1/",
+      "postedAt": "2026-09-28T06:41:05.855Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x9tcyr",
+      "title": "Cleared Infosys Off-Campus Drive for Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x9tcyr/cleared_infosys_offcampus_drive_for_specialist/",
+      "postedAt": "2026-10-19T10:34:35.441Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "3/3 online followed by 4-question offline round; greedy/prefix, high-dimensional DP, geometry and graph DP. Interview LIP matrix, concurrency, thread-safe Singleton and SQL; confirmed L1 in OP account.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y9rh7w",
+      "title": "Infosys SP/DSE In-Person Coding Assessment (29 Nov ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y9rh7w/infosys_spdse_inperson_coding_assessment_29_nov/",
+      "postedAt": "2026-12-01T02:35:40.637Z",
+      "access": "Post and available comments read",
+      "category": "Drive format discussion",
+      "summary": "Recent in-person assessment discussion describes four questions. Confirm format against the actual invitation.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1packw5",
+      "title": "Infosys Specialist Programmer Drive — Nobody Got L2 or ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1packw5/infosys_specialist_programmer_drive_nobody_got_l2/",
+      "postedAt": "2025-11-30T07:45:43.480Z",
+      "access": "Post and available comments read",
+      "category": "Hiring outcome discussion",
+      "summary": "One campus reports only L1/DSE. Other reviewed threads report L2 selection; campus outcomes do not establish a company-wide rule.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1p5a2a8",
+      "title": "Infosys Specialist Programmer L3 – Interview Round ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1p5a2a8/infosys_specialist_programmer_l3_interview_round/",
+      "postedAt": "2025-11-24T06:43:29.111Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "Graph OA; live sliding window/linked list; Design Twitter scaling; OOP, DBMS and networks. Offer outcome not stated.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y7pok8",
+      "title": "Is Infosys Mass Hiring Specialist Programmers This Time ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y7pok8/is_infosys_mass_hiring_specialist_programmers/",
+      "postedAt": "2026-11-28T16:11:53.174Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1svze5w",
+      "title": "Infosys Specialist programmer coding round questions",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1svze5w/infosys_specialist_programmer_coding_round/",
+      "postedAt": "2026-04-26T06:07:42.461Z",
+      "access": "Post and available comments read",
+      "category": "Low-confidence difficulty claim",
+      "summary": "Post gives CF difficulty estimates explicitly generated by ChatGPT. No verified problem IDs; excluded from difficulty targets.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xuzkhv",
+      "title": "Selected for Infosys Specialist Programmer (SP) with 2 YoE ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1xuzkhv/selected_for_infosys_specialist_programmer_sp/",
+      "postedAt": "2026-11-13T05:31:33.602Z",
+      "access": "Post and available comments read",
+      "category": "Experienced SP selection account",
+      "summary": "About 2 YoE; self-reported SP selection. Experienced route may differ from campus interviews.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wybbo6",
+      "title": "Infosys Specialist Programmer 2026 — Interview ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wybbo6/infosys_specialist_programmer_2026_interview/",
+      "postedAt": "2026-10-05T15:21:51.477Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "Running parity maxima, SQL/OOP, API/backend project ownership, worker failures and concurrency. Self-reported L1 selection.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1s65p6z",
+      "title": "Got selected as Infosys Specialist Programmer (L2)",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1s65p6z/got_selected_as_infosys_specialist_programmer_l2/",
+      "postedAt": "2026-03-28T16:57:59.012Z",
+      "access": "Post and available comments read",
+      "category": "L2 selection account",
+      "summary": "Self-reported L2 selection; hiring outcome context. Treat personal score and preparation advice as anecdotal.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wfi7mf",
+      "title": "Deloitte USI (7.6 LPA) vs Infosys Specialist Programmer L1 ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1wfi7mf/deloitte_usi_76_lpa_vs_infosys_specialist/",
+      "postedAt": "2026-09-13T20:07:28.025Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1watq1v",
+      "title": "Specialist Programmer / DSE : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1watq1v/infosys_oncampus_drive_experience_specialist/",
+      "postedAt": "2026-09-08T16:45:02.413Z",
+      "access": "Post and available comments read",
+      "category": "Shared coding account",
+      "summary": "Four questions in 180 minutes including DP/XOR; later live coding. Reported scores are anecdotes, not cutoffs.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wpxs32",
+      "title": "Finally got Specialist Programmer – L1 at Infosys ❤️",
+      "url": "https://www.reddit.com/r/infosys/comments/1wpxs32/finally_got_specialist_programmer_l1_at_infosys/",
+      "postedAt": "2026-09-25T14:27:08.177Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "One full plus partial OA answers; live array task, maximum tree depth, SQL joins, REST/JWT/projects. Self-reported L1 selection.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pmi730",
+      "title": "Infosys specialist programmer coding round for DSE, SP ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pmi730/infosys_specialist_programmer_coding_round_for/",
+      "postedAt": "2025-12-14T16:30:06.749Z",
+      "access": "Post and available comments read",
+      "category": "Unverified judge allegation",
+      "summary": "Allegations about assessment judge behavior cannot be independently checked. Excluded from strategy.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x6b65d",
+      "title": "Infosys Specialist Programmer L1 or GlobalLogic? which ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1x6b65d/infosys_specialist_programmer_l1_or_globallogic/",
+      "postedAt": "2026-10-15T03:26:38.891Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x8zhp6",
+      "title": "Infosys Specialist Programmer L1: Role, Training, Project ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x8zhp6/infosys_specialist_programmer_l1_role_training/",
+      "postedAt": "2026-10-18T10:03:14.318Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wx830d",
+      "title": "Best resources to crack Infosys Specialist Programmer (SP) ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wx830d/need_advice_best_resources_to_crack_infosys/",
+      "postedAt": "2026-10-04T05:54:35.980Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1yfox10",
+      "title": "Hey Guys! I want an urgent help what to choose Accenture ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1yfox10/hey_guys_i_want_an_urgent_help_what_to_choose/",
+      "postedAt": "2026-12-08T05:09:18.704Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wblzx1",
+      "title": "Infosys Specialist Programmer On campus Interview DSA ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wblzx1/infosys_specialist_programmer_on_campus_interview/",
+      "postedAt": "2026-09-09T13:43:38.982Z",
+      "access": "Post and available comments read",
+      "category": "Shared coding account",
+      "summary": "On-campus live rod grouping and positive-array partition scoring; constraints and greedy proof matter. No universal role mapping.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1tdpvkt",
+      "title": "What does actual work life look like for freshers/Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1tdpvkt/what_does_actual_work_life_look_like_for/",
+      "postedAt": "2026-05-15T08:16:31.929Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wy8awa",
+      "title": "Got placed as Infosys Specialist Programmer – Off-Campus ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wy8awa/got_placed_as_infosys_specialist_programmer/",
+      "postedAt": "2026-10-05T13:16:25.565Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1tual7e",
+      "title": "Infosys Specialist Programmer ( L1) monthly in-hand ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1tual7e/infosys_specialist_programmer_l1_monthly_inhand/",
+      "postedAt": "2026-06-02T00:10:59.010Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qgfwua",
+      "title": "Selected as Infosys Specialist Programmer (L2 - 16 LPA). ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1qgfwua/selected_as_infosys_specialist_programmer_l2_16/",
+      "postedAt": "2026-01-18T18:16:39.612Z",
+      "access": "Post and available comments read",
+      "category": "L2 selection account",
+      "summary": "Self-reported L2 selection at 16 LPA; offer comparison/context, not a detailed syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y5u9yf",
+      "title": "Infosys Specialist Programmer (Trainee) /2026 Coding ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1y5u9yf/infosys_specialist_programmer_trainee_2026_coding/",
+      "postedAt": "2026-11-26T06:41:45.855Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wo8kk9",
+      "title": "Infosys Specialist Programmer / DSE In-Person Coding ...",
+      "url": "https://www.reddit.com/r/LeetcodeDesi/comments/1wo8kk9/infosys_specialist_programmer_dse_inperson_coding/",
+      "postedAt": "2026-09-23T15:06:49.672Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y04eeg",
+      "title": "How is bench period for Specialist Programmer L1 ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y04eeg/how_is_bench_period_for_specialist_programmer_l1/",
+      "postedAt": "2026-11-19T08:32:45.527Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1f54udz",
+      "title": "How is the training for a Specialist Programmer at Infosys, ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1f54udz/how_is_the_training_for_a_specialist_programmer/",
+      "postedAt": "2024-08-30T20:10:36.802Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1vqxh1y",
+      "title": "How I prepared for HackWithInfy and got selected ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1vqxh1y/how_i_prepared_for_hackwithinfy_and_got_selected/",
+      "postedAt": "2026-08-17T16:44:06.988Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1vck5dr",
+      "title": "Infosys Specialist Programmer vs TCS Digital",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1vck5dr/infosys_specialist_programmer_vs_tcs_digital_need/",
+      "postedAt": "2026-08-01T10:49:25.993Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ybuo7v",
+      "title": "Got selected as Infosys SP L1 : r/Btechtards",
+      "url": "https://www.reddit.com/r/Btechtards/comments/1ybuo7v/got_selected_as_infosys_sp_l1/",
+      "postedAt": "2026-12-03T13:55:21.626Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qrykz8",
+      "title": "Infosys Specialist Programmer (L2) Interview Experience + ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qrykz8/infosys_specialist_programmer_l2_interview/",
+      "postedAt": "2026-01-31T10:08:03.340Z",
+      "access": "Post and available comments read",
+      "category": "L2 interview account",
+      "summary": "Subsequence-sum-K coding, second-largest-salary SQL and backend/AI project discussion. Result pending.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ydqcis",
+      "title": "Has anyone selected for the Specialist Programmer L1 role ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1ydqcis/has_anyone_selected_for_the_specialist_programmer/",
+      "postedAt": "2026-12-05T19:42:55.600Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1poudm8",
+      "title": "Selected for Infosys Specialist Programmer (10 LPA). My ...",
+      "url": "https://www.reddit.com/r/Btechtards/comments/1poudm8/selected_for_infosys_specialist_programmer_10_lpa/",
+      "postedAt": "2025-12-17T11:37:19.794Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1ppkpnw; not counted as an independent experience.",
+      "crosspostOf": "1ppkpnw"
+    },
+    {
+      "id": "1qddamh",
+      "title": "Stay at Infosys for Specialist Programmer L3 Promotion or ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1qddamh/stay_at_infosys_for_specialist_programmer_l3/",
+      "postedAt": "2026-01-15T07:35:12.630Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y91a63",
+      "title": "Talent Assist approved DOJ extension to March 2027. How ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y91a63/infosys_specialist_programmer_talent_assist/",
+      "postedAt": "2026-11-30T06:44:07.049Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wnf3pl",
+      "title": "Finally Got Selected for Infosys Specialist Programmer L1!",
+      "url": "https://www.reddit.com/r/infosys/comments/1wnf3pl/finally_got_selected_for_infosys_specialist/",
+      "postedAt": "2026-09-22T16:58:36.054Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "Four-question OA with one full answer; live greedy partitioning and core CS/project discussion. Self-reported L1 selection.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xx4acd",
+      "title": "Infosys Specialist Programmer Interview Experience",
+      "url": "https://www.reddit.com/r/infosys/comments/1xx4acd/infosys_specialist_programmer_interview/",
+      "postedAt": "2026-11-15T19:25:34.822Z",
+      "access": "Post and available comments read",
+      "category": "Shared interview account",
+      "summary": "Two pointers, greedy, DP/graphs, live coding and OOP/web fundamentals. OP acknowledges LLM grammar editing; result placeholder in body, comment says selected without level.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1owsxwv",
+      "title": "Infosys \"Specialist Programmer\" (SP) vs. DSE Tiers (6.25 ...",
+      "url": "https://www.reddit.com/r/Btechtards/comments/1owsxwv/need_advice_infosys_specialist_programmer_sp_vs/",
+      "postedAt": "2025-11-14T10:27:21.593Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1uw9esx",
+      "title": "Specialist programmer : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1uw9esx/specialist_programmer/",
+      "postedAt": "2026-07-14T13:55:24.843Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "105uyjk",
+      "title": "Joining Infosys Specialist Programmer this year in June. Is ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/105uyjk/joining_infosys_specialist_programmer_this_year/",
+      "postedAt": "2023-01-07T17:49:32.343Z",
+      "access": "Deleted/removed post; available comments read",
+      "category": "Unavailable original post",
+      "summary": "Original account unavailable. Available comments are anecdotal and not sufficient to establish a requirement.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y1r2wx",
+      "title": "Infosys SP/DSE Interview Experience (20 November, KIET ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y1r2wx/infosys_spdse_interview_experience_20_november/",
+      "postedAt": "2026-11-21T07:24:56.000Z",
+      "access": "Post and available comments read",
+      "category": "Shared SP/DSE interview account",
+      "summary": "Four-question OA; interval arrows/DP; live greedy sequence, paper BST/stack/window questions and SQL salary windows. Result pending.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x34jdl",
+      "title": "Specialist programmer query. : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1x34jdl/specialist_programmer_query/",
+      "postedAt": "2026-10-11T10:11:35.505Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x2vq6e",
+      "title": "Infosys Specialist Programmer L1 – Need Guidance on ...",
+      "url": "https://www.reddit.com/r/infosysmysore/comments/1x2vq6e/infosys_specialist_programmer_l1_need_guidance_on/",
+      "postedAt": "2026-10-11T01:39:01.395Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x2f73z",
+      "title": "Finally placed at Infosys as a Digital Specialist Engineer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x2f73z/finally_placed_at_infosys_as_a_digital_specialist/",
+      "postedAt": "2026-10-10T13:22:20.862Z",
+      "access": "Post and available comments read",
+      "category": "DSE selection account",
+      "summary": "Self-reported DSE selection after two full answers in assessment and live array/tree coding. Useful counterexample to fixed solve-count tiers.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qpdu5n",
+      "title": "Infosys SPE role Upgarde from L1 to L3 on campus.. after ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qpdu5n/infosys_spe_role_upgarde_from_l1_to_l3_on_campus/",
+      "postedAt": "2026-01-28T15:06:55.844Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "OP reports L1-to-L3 interview upgrade; OP comment describes SQL, modified DSA, Uber architecture/ER diagram and resume depth. No confirmed L3 offer.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y62yzr",
+      "title": "Infosys Specialist Programmer (SP) / DSE Assessment on ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y62yzr/infosys_specialist_programmer_sp_dse_assessment/",
+      "postedAt": "2026-11-26T14:48:54.975Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y24hy3",
+      "title": "Infosys Specialist Programmer Interview Experience | Got L1",
+      "url": "https://www.reddit.com/r/infosys/comments/1y24hy3/infosys_specialist_programmer_interview/",
+      "postedAt": "2026-11-21T18:54:05.510Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "Live coding, fractional knapsack, joins, HTTP methods, Factory/LLD and resume/RAG follow-ups. Self-reported L1 selection.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1yaa3wv",
+      "title": "Selected for Infosys Specialist Programmer L1 (2027 Batch",
+      "url": "https://www.reddit.com/r/infosys/comments/1yaa3wv/title_selected_for_infosys_specialist_programmer/",
+      "postedAt": "2026-12-01T17:55:24.502Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1nssrjx",
+      "title": "Infosys Off Campus Hiring Fresher For Specialist Programmer ...",
+      "url": "https://www.reddit.com/r/JobsAddaa/comments/1nssrjx/infosys_off_campus_hiring_fresher_for_specialist/",
+      "postedAt": "2025-09-28T16:31:38.237Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ra34kd",
+      "title": "Infosys Specialist Programmer (L3) Interview Experience",
+      "url": "https://www.reddit.com/r/infosys/comments/1ra34kd/infosys_specialist_programmer_l3_interview/",
+      "postedAt": "2026-02-20T18:21:41.039Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "Paper/live DSA, SQL follow-ups, API/project architecture, SOLID, partitioning/sharding and rate limiting. Outcome pending; another commenter reports an L2 offer.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y0didc",
+      "title": "I have applied for Infosys DSE with 1 year and 9 months of ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1y0didc/i_have_applied_for_infosys_dse_with_1_year_and_9/",
+      "postedAt": "2026-11-19T16:20:31.572Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xk96be",
+      "title": "Infosys Specialist Programmer (Trainee) and Digital ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1xk96be/infosys_specialist_programmer_trainee_and_digital/",
+      "postedAt": "2026-10-31T12:39:30.071Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1resyjp",
+      "title": "What's the ground reality of this new role at Infy? : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1resyjp/l2_specialist_programmer_whats_the_ground_reality/",
+      "postedAt": "2026-02-25T23:01:10.745Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y38dbx",
+      "title": "Already placed in Infosys as DSE but want to try for more",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1y38dbx/already_placed_in_infosys_as_dse_but_want_to_try/",
+      "postedAt": "2026-11-23T03:52:10.674Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1whrv6b",
+      "title": "TCS Digital(7.39 LPA) vs Infosys Specialist Programmer-1 ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1whrv6b/tcs_digital739_lpa_vs_infosys_specialist/",
+      "postedAt": "2026-09-16T09:00:59.761Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1u5sysk",
+      "title": "Would it be difficult to switch from specialist programmer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1u5sysk/would_it_be_difficult_to_switch_from_specialist/",
+      "postedAt": "2026-06-14T18:37:28.629Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pmjz0n",
+      "title": "Infosys specialist programmer coding round for DSE, SP ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1pmjz0n/infosys_specialist_programmer_coding_round_for/",
+      "postedAt": "2025-12-14T17:40:34.703Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1pmi730; not counted as an independent experience.",
+      "crosspostOf": "1pmi730"
+    },
+    {
+      "id": "1rsq5e6",
+      "title": "Specialist Programmer L1 On-campus : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1rsq5e6/specialist_programmer_l1_oncampus/",
+      "postedAt": "2026-03-13T15:18:10.818Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1nqbwdy",
+      "title": "My Infosys Specialist Programmer Interview Journey",
+      "url": "https://www.reddit.com/r/interviewpreparations/comments/1nqbwdy/my_infosys_specialist_programmer_interview_journey/",
+      "postedAt": "2025-09-25T16:47:18.108Z",
+      "access": "Post and available comments read",
+      "category": "Shared interview account",
+      "summary": "OA about one full and two half answers; live reverse linked list/BST deletion and CS; rejection. Crosspost grouped.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1tsm9wj",
+      "title": "Infosys Specialist Programmer L1 (10LPA) or Lumen ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1tsm9wj/infosys_specialist_programmer_l1_10lpa_or_lumen/",
+      "postedAt": "2026-05-31T05:26:48.758Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1whm06c",
+      "title": "Infosys Specialist Programmer 3 (SP3) – Job Level 5 ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1whm06c/infosys_specialist_programmer_3_sp3_job_level_5/",
+      "postedAt": "2026-09-16T03:38:48.275Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x6gf8s",
+      "title": "Need advice: Infosys Specialist Programmer (SP) / DSE ...",
+      "url": "https://www.reddit.com/r/infosysmysore/comments/1x6gf8s/need_advice_infosys_specialist_programmer_sp_dse/",
+      "postedAt": "2026-10-15T08:45:41.469Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1poy3mg",
+      "title": "Infosys Specialist Programmer Should I apply with referal ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1poy3mg/infosys_specialist_programmer_should_i_apply_with/",
+      "postedAt": "2025-12-17T14:36:51.679Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1vckfk2",
+      "title": "Infosys Specialist Programmer vs TCS Digital",
+      "url": "https://www.reddit.com/r/TCS_India/comments/1vckfk2/infosys_specialist_programmer_vs_tcs_digital_need/",
+      "postedAt": "2026-08-01T11:04:20.105Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1vck5dr; not counted as an independent experience.",
+      "crosspostOf": "1vck5dr"
+    },
+    {
+      "id": "1wy6ol0",
+      "title": "Just got placed in infosys as a Specialist Programmer L1.",
+      "url": "https://www.reddit.com/r/infosys/comments/1wy6ol0/just_got_placed_in_infosys_as_a_specialist/",
+      "postedAt": "2026-10-05T11:59:42.593Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1tdlki2",
+      "title": "Wait for Infosys Specialist Programmer Role or Join TCS ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1tdlki2/need_advice_wait_for_infosys_specialist/",
+      "postedAt": "2026-05-15T04:25:52.457Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1t88aq2",
+      "title": "Actual In-Hand Salary for ₹10 LPA + ₹1L Joining Bonus?",
+      "url": "https://www.reddit.com/r/infosys/comments/1t88aq2/infosys_specialist_programmer_sp_l1_2026_actual/",
+      "postedAt": "2026-05-09T15:38:10.044Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1nqbxr8",
+      "title": "My Infosys Specialist Programmer Interview Journey",
+      "url": "https://www.reddit.com/r/leetcode/comments/1nqbxr8/my_infosys_specialist_programmer_interview_journey/",
+      "postedAt": "2025-09-25T16:48:49.366Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1nqbwdy; not counted as an independent experience.",
+      "crosspostOf": "1nqbwdy"
+    },
+    {
+      "id": "1yaqack",
+      "title": "How to prepare for Infosys SP L2/L3 role.",
+      "url": "https://www.reddit.com/r/infosys/comments/1yaqack/how_to_prepare_for_infosys_sp_l2l3_role/",
+      "postedAt": "2026-12-02T05:29:08.885Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1mxxyp1",
+      "title": "Should I do masters aboard or job at Infosys (specialist ...",
+      "url": "https://www.reddit.com/r/Indians_StudyAbroad/comments/1mxxyp1/should_i_do_masters_aboard_or_job_at_infosys/",
+      "postedAt": "2025-08-23T10:31:58.961Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qxhc6v",
+      "title": "Infosys specialist programmer",
+      "url": "https://www.reddit.com/r/infosys/comments/1qxhc6v/infosys_specialist_programmer/",
+      "postedAt": "2026-02-06T13:16:17.160Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xl3hhb",
+      "title": "2024/2025/2026 graduates applying for Infosys Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1xl3hhb/202420252026_graduates_applying_for_infosys/",
+      "postedAt": "2026-11-01T13:47:23.320Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pnsk8s",
+      "title": "Selected as Infosys Specialist Programmer (L2) – 16 CTC",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pnsk8s/selected_as_infosys_specialist_programmer_l2_16/",
+      "postedAt": "2025-12-16T04:13:08.098Z",
+      "access": "Post and available comments read",
+      "category": "L2 selection account",
+      "summary": "Self-reported L2 selection at 16 CTC. OP comment describes easy plus complex OA and HLD/core CS/DSA.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1n0focc",
+      "title": "How should I prepare for the Infosys Specialist ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1n0focc/how_should_i_prepare_for_the_infosys_specialist/",
+      "postedAt": "2025-08-26T07:48:57.259Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1v674oq",
+      "title": "Topic suggestion to study for infosys OA for Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1v674oq/topic_suggestion_to_study_for_infosys_oa_for/",
+      "postedAt": "2026-07-25T12:30:19.897Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wnf3dd",
+      "title": "Got selected for Infosys SP L1!",
+      "url": "https://www.reddit.com/r/infosys/comments/1wnf3dd/got_selected_for_infosys_sp_l1/",
+      "postedAt": "2026-09-22T16:58:15.340Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1rgb6a9",
+      "title": "Infosys Specialist Programmer L1 salary 2026",
+      "url": "https://www.reddit.com/r/infosys/comments/1rgb6a9/infosys_specialist_programmer_l1_salary_2026/",
+      "postedAt": "2026-02-27T16:22:14.149Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wfj4jw",
+      "title": "Got placed in Infosys L1 — confused about joining, Mysore ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wfj4jw/got_placed_in_infosys_l1_confused_about_joining/",
+      "postedAt": "2026-09-13T20:42:18.507Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pbagx9",
+      "title": "Specialist Programmer and Digital Specialist Engineer at ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pbagx9/specialist_programmer_and_digital_specialist/",
+      "postedAt": "2025-12-01T11:32:49.204Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1uhstdj",
+      "title": "Selected for Infosys Specialist Programmer L1 (Trainee) ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1uhstdj/selected_for_infosys_specialist_programmer_l1/",
+      "postedAt": "2026-06-28T09:30:51.491Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1v5vi8h",
+      "title": "Infosys Specialist Programmer (SP) On-Campus",
+      "url": "https://www.reddit.com/r/infosys/comments/1v5vi8h/infosys_specialist_programmer_sp_oncampus_need/",
+      "postedAt": "2026-07-25T02:22:42.828Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xqt384",
+      "title": "How to prepare for Infosys Specialist Programmer (SP) ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1xqt384/how_to_prepare_for_infosys_specialist_programmer/",
+      "postedAt": "2026-11-08T07:53:37.303Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y7j5kj",
+      "title": "Infosys Specialist Programmer (SP) – L1 Interview ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y7j5kj/infosys_specialist_programmer_sp_l1_interview/",
+      "postedAt": "2026-11-28T10:37:43.319Z",
+      "access": "Post and available comments read",
+      "category": "L1 interview account",
+      "summary": "Four-question OA, live parity coding, optional DP, Dijkstra/heap dry-run, Java collections and OOP/RAG. Offer not stated.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1sw7800",
+      "title": "Specialist Programmer (Trainee) and Digital ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1sw7800/specialist_programmer_trainee_and_digital/",
+      "postedAt": "2026-04-26T13:13:49.297Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wzt1xd",
+      "title": "What should I prepare for the coding assessment? : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1wzt1xd/infosys_specialist_programmer_dse_assessment_2026/",
+      "postedAt": "2026-10-07T10:29:51.250Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1uxan9x",
+      "title": "Infosys On-Campus (DSE , SP L1/L2/L3): How do you prep ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1uxan9x/infosys_oncampus_dse_sp_l1l2l3_how_do_you_prep/",
+      "postedAt": "2026-07-15T16:20:27.155Z",
+      "access": "Post and available comments read",
+      "category": "L3 account in comments",
+      "summary": "Commenter describes two L3 panels: median of sorted arrays, DENSE_RANK, stacks, Java exceptions, SOLID, load balancer/API gateway and projects; ultimately L1. OP is a preparation question.",
+      "crosspostOf": null
+    },
+    {
+      "id": "190pg9l",
+      "title": "Which company should I go with Infosys (Specialist ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/190pg9l/which_company_should_i_go_with_infosys_specialist/",
+      "postedAt": "2024-01-07T10:37:32.435Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1w7rf29",
+      "title": "Infosys SP/DSE On-Campus Result — Interviewed on Aug ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1w7rf29/infosys_spdse_oncampus_result_interviewed_on_aug/",
+      "postedAt": "2026-09-05T05:10:59.200Z",
+      "access": "Post and available comments read",
+      "category": "Shared interview account",
+      "summary": "Coding, climbing-stairs DP, SQL, AVL, REST/Flask and AI trip-planner architecture. Result pending.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1tlmiza",
+      "title": "Specialist Programmer L2 Interview Experience : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1tlmiza/specialist_programmer_l2_interview_experience/",
+      "postedAt": "2026-05-23T17:24:01.879Z",
+      "access": "Post and available comments read",
+      "category": "L2 interview account",
+      "summary": "Physical DSA/SQL round followed by a virtual core-concept interview. Outcome not confirmed.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1po00o9",
+      "title": "Infosys Specialist Programmer L3- My Interview in the next ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1po00o9/infosys_specialist_programmer_l3_my_interview_in/",
+      "postedAt": "2025-12-16T11:51:09.684Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "Updated post reports paper word-count coding and CS questions, then rejection. No detailed design questions reported by OP.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1v1n7th",
+      "title": "Infosys Specialist programmer Assessment - August 1",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1v1n7th/infosys_specialist_programmer_assessment_august_1/",
+      "postedAt": "2026-07-20T14:31:06.378Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xulrzd",
+      "title": "Infosys Specialist Programmer / Digital Specialist Engineer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1xulrzd/infosys_specialist_programmer_digital_specialist/",
+      "postedAt": "2026-11-12T19:13:39.602Z",
+      "access": "Post and available comments read",
+      "category": "Experienced SP/DSE account",
+      "summary": "About 2 YoE; prefix sums, SQL/ACID, OOP, OS, backend project/network discussion. Keep separate from fresher evidence.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1rpr8t5",
+      "title": "Got specialist programmer L1 role on campus (2026 ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1rpr8t5/got_specialist_programmer_l1_role_on_campus_2026/",
+      "postedAt": "2026-03-10T08:21:33.614Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "OP comment reports 3/3 and L1 selection. Refutes an automatic 3/3-to-L3 guarantee.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wtz0to",
+      "title": "Got selected for specialist programmer l1 through ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1wtz0to/got_selected_for_specialist_programmer_l1_through/",
+      "postedAt": "2026-09-30T07:57:04.008Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1oygc85",
+      "title": "Infosys specialist programmer (L1,L2,L3) give your ...",
+      "url": "https://www.reddit.com/r/Btechtards/comments/1oygc85/infosys_specialist_programmer_l1l2l3_give_your/",
+      "postedAt": "2025-11-16T08:20:12.319Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1xzhzdd",
+      "title": "Infosys SP/DSE coding round in 15 days. How should I prep?",
+      "url": "https://www.reddit.com/r/infosys/comments/1xzhzdd/infosys_spdse_coding_round_in_15_days_how_should/",
+      "postedAt": "2026-11-18T15:26:39.960Z",
+      "access": "Deleted/removed post; available comments read",
+      "category": "Unavailable original post",
+      "summary": "Original account unavailable. Available comments are anecdotal and not sufficient to establish a requirement.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x1brq2",
+      "title": "Regarding Infosys pretest for Specialist programme (SP)",
+      "url": "https://www.reddit.com/r/infosys/comments/1x1brq2/regarding_infosys_pretest_for_specialist/",
+      "postedAt": "2026-10-09T04:15:10.563Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1u1rbr6",
+      "title": "SP Level-2 Joining ! : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1u1rbr6/sp_level2_joining/",
+      "postedAt": "2026-06-10T03:58:12.682Z",
+      "access": "Post and available comments read",
+      "category": "L2 selection account",
+      "summary": "Self-reported L2 selection. OP comment lists hard DP, system design, core concepts and projects.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1rdnuao",
+      "title": "Is Infosys SP L1 training actually tough… or just overhyped ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1rdnuao/is_infosys_sp_l1_training_actually_tough_or_just/",
+      "postedAt": "2026-02-24T18:12:11.728Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1j6ofvm",
+      "title": "Devs who got selected for Infosys Specialist Programmer ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1j6ofvm/devs_who_got_selected_for_infosys_specialist/",
+      "postedAt": "2025-03-08T19:10:48.456Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pv8up6",
+      "title": "Infosys Specialist Programmer/DSE interview results ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pv8up6/infosys_specialist_programmerdse_interview/",
+      "postedAt": "2025-12-25T08:26:10.696Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1piz1u6",
+      "title": "Technical Interview for Infosys Specialist Programmer Role",
+      "url": "https://www.reddit.com/r/LeetcodeDesi/comments/1piz1u6/technical_interview_for_infosys_specialist/",
+      "postedAt": "2025-12-10T10:15:25.357Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wzt2h9",
+      "title": "Infosys Specialist Programmer / DSE Assessment 2026 – ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1wzt2h9/infosys_specialist_programmer_dse_assessment_2026/",
+      "postedAt": "2026-10-07T10:30:46.200Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1wzt1xd; not counted as an independent experience.",
+      "crosspostOf": "1wzt1xd"
+    },
+    {
+      "id": "1m79glh",
+      "title": "Infosys Specialist Programmer (SP) interview in 10 days",
+      "url": "https://www.reddit.com/r/interviews/comments/1m79glh/infosys_specialist_programmer_sp_interview_in_10/",
+      "postedAt": "2025-07-23T13:36:23.494Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pouad2",
+      "title": "Selected for Infosys Specialist Programmer (10 LPA). My ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1pouad2/selected_for_infosys_specialist_programmer_10_lpa/",
+      "postedAt": "2025-12-17T11:32:00.251Z",
+      "access": "Post and available comments read",
+      "category": "Crosspost / duplicate discussion",
+      "summary": "Related to 1ppkpnw; not counted as an independent experience.",
+      "crosspostOf": "1ppkpnw"
+    },
+    {
+      "id": "1nj0v9n",
+      "title": "Gave my specialist programmer interview at infosys",
+      "url": "https://www.reddit.com/r/Btechtards/comments/1nj0v9n/gave_my_specialist_programmer_interview_at_infosys/",
+      "postedAt": "2025-09-17T02:12:57.433Z",
+      "access": "Post and available comments read",
+      "category": "Shared interview account",
+      "summary": "About two OA questions; live one-of-two coding followed by JavaScript, OOP/DBMS and project discussion. Outcome not confirmed.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1s1keb3",
+      "title": "How much DSA is required to clear Specialist Programmer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1s1keb3/how_much_dsa_is_required_to_clear_specialist/",
+      "postedAt": "2026-03-23T15:42:20.599Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1w03bko",
+      "title": "Infosys specialist programmer OnCampus : r/LeetcodeDesi",
+      "url": "https://www.reddit.com/r/LeetcodeDesi/comments/1w03bko/infosys_specialist_programmer_oncampus/",
+      "postedAt": "2026-08-27T19:10:14.901Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1kruucx",
+      "title": "Got selected as Specialist programmer at Infosys (9.5 LPA)",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1kruucx/got_selected_as_specialist_programmer_at_infosys/",
+      "postedAt": "2025-05-21T10:52:30.511Z",
+      "access": "Post and available comments read",
+      "category": "Context / preparation discussion",
+      "summary": "Reviewed post and available comments. This thread is not used as a detailed role-specific interview syllabus.",
+      "crosspostOf": null
+    }
+  ]
+}

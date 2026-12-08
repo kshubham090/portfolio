@@ -6,6 +6,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const read = path => readFileSync(resolve(root, path), 'utf8');
 const days = JSON.parse(read('src/sixty/curriculum.json'));
 const support = JSON.parse(read('src/sixty/support.json'));
+support.infosys = JSON.parse(read('src/sixty/infosys.json'));
+if(support.infosys.sprints.length !== 60 || support.infosys.sprints.some((s,i) => s.day !== i+1 || !s.cs || !s.design)) throw new Error('Every day needs an ordered CS/design sprint.');
 const resources = JSON.parse(read('src/sixty/resources.json'));
 const urls = new Set();
 const phases = ['arrays','strings','search','structures','recursion','dp','advanced-dp','trees','graphs','mastery'];
@@ -37,7 +39,7 @@ const html = read('src/sixty/shell.html')
   .replace('__CURRICULUM__', json(days))
   .replace('__SUPPORT__', json(support))
   .replace('__RESOURCES__', json(resources))
-  .replace('/*__JS__*/', read('src/sixty/guide.js'));
+  .replace('/*__JS__*/', read('src/sixty/guide.js') + '\n' + read('src/sixty/infosys.js'));
 require(!/__(?:CSS|JS|CURRICULUM|SUPPORT|RESOURCES)__/.test(html), 'Unresolved template marker.');
 writeFileSync(resolve(root, 'public/sixty.html'), html);
 console.log(`Built /sixty: ${days.length} days, ${urls.size} distinct problems, ${Buffer.byteLength(html).toLocaleString()} bytes.`);

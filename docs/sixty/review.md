@@ -1,0 +1,13 @@
+# SP-L3 curriculum review - 8 December 2026
+
+The change adds a six-hour Infosys SP-L3 plan while preserving the existing 60-day, two-LeetCode/one-Codeforces structure. Seven assignments change; matching solves and notes survive, and changed lesson checks reopen. It adds 60 concrete CS/design sprints, advanced transfer exercises, 17 supplied-paper mappings, a 112-thread ledger, a 180-problem audit and a one-page LaTeX PDF.
+
+- Correctness: inspected all changed lessons, examples, hints and complexity claims. Verified Codeforces 339D/514C titles and ratings against their problem pages. Paper constraints/examples are flagged where inconsistent; official Layer-Split Path does not justify ordinary DAG DP because same-layer cycles are allowed. Compensation and solve counts are attributed and never treated as deterministic cutoffs.
+- Architecture: target data is in `infosys.json`; its rendering is isolated in `infosys.js`, composed by the existing generator. Existing route, escape helper, progress model, theme and design tokens are reused. No new dependency or network request in the study UI.
+- Security: external evidence is rendered through the existing HTML escape helper and JSON script escaping. Full user-supplied PDFs and Reddit bodies/comments remain local. Added noindex/nosniff headers for downloadable assets. No credentials or private project data added.
+- Performance: static guide remains about 400 KB; no background fetching or timers added. Long paper/evidence tables use native details and contained horizontal scrolling on phones.
+- Verification: all 16 guide tests pass; production build and JavaScript syntax checks pass. Inverting the new assignment/check preservation condition makes the regression test fail, then the original file was restored and the suite passed. Desktop and 390px phone inspection passed; no page overflow, theme errors or browser-console errors. Paper mapping opens to 17 rows; PDF download worked. LaTeX compiled successfully, PDF has exactly one A4 page, and the final rendering was visually inspected.
+
+Repository-wide lint reports seven pre-existing no-explicit-any errors in api/prep-data.ts, api/prep.ts, api/subscribe.ts and ConnectPopup.tsx; those files have no diff from origin/master. The changed-file eslint command exits successfully (the existing ESLint configuration targets TS/TSX; guide JavaScript is additionally checked with node --check).
+
+Impeccable's changed-file detector reports an existing navigation stripe in guide.css; it belongs to the incumbent styles and this content change does not modify it. No required design finding remains in the new surface. Vercel preview must be inspected before merge, then production content/download headers verified.
