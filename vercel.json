@@ -1,6 +1,9 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "functions": {
+    "api/lifeatlas.ts": { "includeFiles": "content/lifeatlas/**" }
+  },
   "redirects": [
     { "source": "/resume", "destination": "/Shubham_Gupta_AI_Software_Engineer_Resume.pdf", "permanent": false }
   ],
@@ -57,8 +60,9 @@
     { "source": "/prep", "destination": "/api/prep" },
     { "source": "/sixty", "destination": "/sixty.html" },
     { "source": "/sixty/", "destination": "/sixty.html" },
-    { "source": "/for-lifeatlas", "destination": "/for-lifeatlas/index.html" },
-    { "source": "/for-lifeatlas/", "destination": "/for-lifeatlas/index.html" },
+    { "source": "/for-lifeatlas", "destination": "/api/lifeatlas?asset=index.html" },
+    { "source": "/for-lifeatlas/", "destination": "/api/lifeatlas?asset=index.html" },
+    { "source": "/for-lifeatlas/(.*)", "destination": "/api/lifeatlas?asset=$1" },
     { "source": "/(.*)", "destination": "/index.html" }
   ]
 }

@@ -11,6 +11,8 @@
     "sixty:build": "node scripts/build-sixty.mjs",
     "predev": "npm run sixty:build",
     "prebuild": "npm run sixty:build",
+    "test:lifeatlas": "node --test tests/lifeatlas.test.mjs",
+    "test": "node --test tests/*.test.mjs",
     "test:sixty": "node --test tests/sixty.test.mjs"
   },
   "dependencies": {
