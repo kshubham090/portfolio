@@ -94,26 +94,20 @@ The function adds a nonvisual lifecycle guard to served active HTML. `/api/lifea
 
 For updates, replace the complete approved active build and manifest together, supply the self-contained expired HTML, and deliberately set the release timestamp once. Run `npm test` and `npm run build`; verify aliases, nested assets, status/API access, cache/indexing headers, and active/expired boundary behavior. Use `vercel dev` for local function routing; Vite alone does not serve this private prefix. Preserve unrelated routes and verify the public deployment after release.
 
-## Sixty: unlisted Java DSA study guide
+## Sixty: unlisted problem library
 
-`/sixty` is a directly accessible study page with no password or login. It is intentionally absent from the portfolio navigation and sitemap. The page and its `/sixty/` and `/sixty.html` aliases send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; the HTML repeats the directive for robots and Googlebot. This is search-indexing guidance, not access control. Known search crawlers can fetch the page and see the directive; adding a robots.txt crawl block would prevent that.
+`/sixty` contains 200 free LeetCode problems in 20 topic groups. Groups progress from substantive foundations through core structures to advanced DP, graph algorithms and range queries. Questions within each group lead into harder variants. Topic pages use `#group/<topic>`; the complete list uses `#problems`. The interface contains problem titles, official difficulty ratings, direct LeetCode links, search and solved checkboxes. It has no calendar, daily lessons, interview track or timetable.
 
-The 60-day curriculum assigns **two LeetCode problems and one Codeforces problem each day**, with 180 distinct links, staged hints, worked examples, a review queue, notes, and mock clocks. The separate interview track does not affect DSA completion. Topic resources link to free study material and clearly distinguish read sources, Reddit search excerpts, and discovery searches. Some theory references use C++ or Python; the guide explicitly directs the learner to implement in Java.
+`src/sixty/problems.json` is the curated collection. `docs/sixty/leetcode-metadata.json` records the official titles, slugs, difficulty and free availability verified on 2026-12-08. `scripts/build-sixty.mjs` validates 200 unique questions against that metadata and generates the ignored `public/sixty.html` before development and production builds. It reuses the portfolio colors and font links without importing its analytics. A static list remains available without JavaScript.
 
-Sources are maintained in `src/sixty/`. `scripts/build-sixty.mjs` validates the daily platform split and URL uniqueness, then creates the ignored `public/sixty.html`. It runs before `npm run dev` and `npm run build`. The generator reuses the current portfolio design tokens from `src/index.css` and font links from `index.html`; it does not import the homepage's analytics or SEO metadata. `portfolio.css` applies the same monochrome surfaces, Georgia display text, IBM Plex Mono body, navigation, borders, and controls to the study workspace.
+Progress uses the `sixty-problems-v1` localStorage key, with solve status keyed by question slug. Retained LeetCode solve credits migrate from the previous `sixty-java-dsa-v2` record by URL. The original record, including its notes and retired assignments, is left intact. Each change merges with the latest record so separate tabs preserve one another's checks. Progress and theme preferences stay in the current browser and origin; no account or backend is involved.
 
-The study page defaults to the portfolio's dark appearance. Its Light mode / Dark mode control remembers the choice in the guide's local progress storage. The theme styles and control are included only on `/sixty`; navigating to the homepage does not apply the study-page preference there.
+Old `#day/<number>/<tab>` bookmarks redirect to a matching topic using a compact compatibility map. Other retired views open the complete collection. No old lessons or scheduled tracks are embedded. Previous research downloads and the topic PDF retain their direct asset URLs.
+
+The page remains directly accessible, absent from portfolio navigation and the sitemap. `/sixty`, `/sixty/`, `/sixty.html` and the asset subtree retain `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; the HTML repeats the directive. This is indexing guidance, not access control. Vite and Vercel map the page before the SPA fallback.
 
 ```sh
-npm run sixty:build
 npm run test:sixty
+npm test
 npm run build
 ```
-
-Vite development/preview and Vercel both map the route before the SPA fallback and apply the indexing headers. Check all three aliases with and without a query string. Existing `/prep` authentication and other public pages are unchanged.
-
-Progress is stored in localStorage on the current origin and can be exported/imported as JSON. No study progress or notes are sent to a backend. Version 2 backups match solved state by problem URL so later reordering cannot transfer credit to another problem. Version 1 backups from the earlier two-problem guide preserve notes, review flags, and learning checks, but reset practice completion because the assignments changed. All three problems and three learning checks are required to complete a day. Backups from localhost must be explicitly imported on the deployed domain.
-
-Open tabs synchronize progress and merge their changed fields with the latest saved record. A reset or backup restore starts a new progress generation so stale tabs cannot restore the previous record. Pending notes are saved when the page becomes hidden or is left, as well as after the typing delay.
-
-The SP-L3 plan at `/sixty#infosys` uses a six-hour day: four hours of Java DSA plus one hour each of CS/SQL and design/project defense. `infosys.json` contains the role evidence, 60 daily sprints, advanced transfer exercises and 17 supplied-paper mappings; `infosys.js` renders that track. The 112-thread research ledger, 180-problem audit and one-page PDF are in `public/sixty/`, with noindex headers on the asset subtree. Editable LaTeX is in `docs/sixty/`. Changed assignments retain notes and matching solve credits but reopen learning checks. Full source PDFs and Reddit post/comment bodies are not published.

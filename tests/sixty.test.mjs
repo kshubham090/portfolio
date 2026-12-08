@@ -3,220 +3,179 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
 import vm from 'node:vm';
+import { validateCollection, filterGroups, routeFromHash, normalizeProgress, applyProgressChange, problemUrl } from '../src/sixty/model.mjs';
 
 const read = name => readFileSync(new URL('../'+name, import.meta.url), 'utf8');
-const days = JSON.parse(read('src/sixty/curriculum.json'));
-const support = JSON.parse(read('src/sixty/support.json'));
-support.infosys = JSON.parse(read('src/sixty/infosys.json'));
-const resources = JSON.parse(read('src/sixty/resources.json'));
+const collection = JSON.parse(read('src/sixty/problems.json'));
+const groups = collection.groups;
+const problems = groups.flatMap(g => g.problems);
+const legacyRoutes = JSON.parse(read('src/sixty/legacy-routes.json'));
+const audit = JSON.parse(read('docs/sixty/leetcode-metadata.json'));
 
-test('60 days contain exactly 120 distinct LeetCode and 60 distinct Codeforces problems', () => {
-  assert.deepEqual(days.map(d => d.day), Array.from({ length:60 }, (_,i) => i+1));
-  const problems = days.flatMap(d => d.problems);
-  assert.equal(problems.length, 180);
-  assert.equal(new Set(problems.map(p=>p.url)).size, 180);
-  assert.equal(problems.filter(p=>p.platform==='LeetCode').length, 120);
-  assert.equal(problems.filter(p=>p.platform==='Codeforces').length, 60);
-  for(const day of days) {
-    assert.deepEqual(day.problems.map(p=>p.platform), ['LeetCode','LeetCode','Codeforces']);
-    for(const problem of day.problems) {
-      assert.equal(problem.hints.length, 3);
-      assert.ok(problem.target.length>5 && problem.brief.length>20);
+test('200 distinct, free LeetCode problems match verified titles, URLs and difficulty', () => {
+  validateCollection(collection, audit.problems);
+  assert.equal(groups.length, 20);
+  assert.equal(problems.length, 200);
+  assert.equal(new Set(problems.map(p => p.id)).size, 200);
+  assert.equal(new Set(problems.map(problemUrl)).size, 200);
+  for (const group of groups) {
+    assert.equal(group.problems.length, 10);
+    assert.ok(['Foundations', 'Core', 'Advanced'].includes(group.stage));
+    const firstHard = group.problems.findIndex(p => p.difficulty === 'Hard');
+    if (firstHard >= 0) assert.ok(group.problems.slice(firstHard).every(p => p.difficulty === 'Hard'));
+    for (const p of group.problems) {
+      const official = audit.problems.find(item => item.id === p.id);
+      assert.equal(official.paid, false);
+      assert.equal(p.title, official.title);
+      assert.equal(p.slug, official.slug);
+      assert.equal(p.difficulty, official.difficulty);
     }
   }
+  assert.deepEqual(groups[0].problems.slice(0, 3).map(p => p.id), [1, 242, 169]);
+  assert.ok(!problems.some(p => [9, 13, 35, 192, 344, 412, 704, 1480, 2235].includes(p.id)));
 });
 
-test('each chapter has reading material and clearly labeled community resources', () => {
-  assert.equal(resources.length,10);
-  for(const group of resources) {
-    assert.ok(group.resources.filter(r=>r.kind!=='Community').length>=2, group.phase);
-    assert.ok(group.resources.some(r=>r.kind==='Community'), group.phase);
-    for(const resource of group.resources) {
-      assert.match(resource.url, /^https:\/\//);
-      assert.ok(['read','search-excerpt','search-link'].includes(resource.verified));
-    }
+test('builder rejects duplicates, unsafe links and unverified difficulty', () => {
+  for (const mutate of [
+    c => { c.groups[1].problems[0] = c.groups[0].problems[0]; },
+    c => { c.groups[0].problems[0].slug = 'javascript:alert(1)'; },
+    c => { c.groups[0].problems[0].difficulty = 'Hard'; },
+    c => { c.groups.pop(); },
+  ]) {
+    const changed = structuredClone(collection);
+    mutate(changed);
+    assert.throws(() => validateCollection(changed, audit.problems));
   }
 });
 
-test('builder reuses portfolio tokens/fonts and emits an unlisted, ungated, noindex document', () => {
-  execFileSync(process.execPath,['scripts/build-sixty.mjs']);
-  const html=read('public/sixty.html');
-  assert.match(html, /name="robots" content="noindex, nofollow, noarchive, nosnippet"/);
-  assert.match(html, /name="googlebot" content="noindex, nofollow, noarchive, nosnippet"/);
-  assert.match(html, /IBM\+Plex\+Mono/);
-  const tokens=read('src/index.css').match(/:root\s*\{[^}]+\}/)[0].replace(':root',':root,html[data-theme]');
-  assert.ok(html.includes(tokens));
-  assert.ok(!html.includes('googletagmanager.com'));
-  assert.ok(!html.includes('type="password"'));
-  assert.ok(!read('public/sitemap.xml').includes('/sixty'));
-  assert.ok(!read('src/components/Nav.tsx').includes('/sixty'));
-  assert.ok(!read('src/components/Footer.tsx').includes('/sixty'));
+test('search combines words, IDs, group, difficulty and solved filters', () => {
+  const matches = filterGroups(groups, { query: '  ARRAY   SUM ', difficulty: 'Medium' }, {});
+  const found = matches.flatMap(g => g.problems);
+  assert.ok(found.some(p => p.id === 560));
+  assert.ok(found.every(p => p.difficulty === 'Medium'));
+  assert.deepEqual(filterGroups(groups, { query: '242' }, {}).flatMap(g => g.problems).map(p => p.id), [242]);
+  assert.deepEqual(filterGroups(groups, { query: 'no-such-problem' }, {}), []);
+  const solved = { 'two-sum': true, 'valid-anagram': true };
+  assert.equal(filterGroups(groups, { group: groups[0].id, status: 'solved' }, solved)[0].problems.length, 2);
+  assert.equal(filterGroups(groups, { group: groups[0].id, status: 'unsolved' }, solved)[0].problems.length, 8);
+  assert.equal(filterGroups(groups, {}, {}).length, 20);
 });
 
-test('all public aliases carry noindex headers and rewrite before the SPA fallback', () => {
-  const config=JSON.parse(read('vercel.json'));
-  for(const source of ['/sixty','/sixty/','/sixty.html','/sixty/(.*)']) {
-    const rule=config.headers.find(r=>r.source===source);
-    assert.ok(rule, source);
-    assert.equal(rule.headers.find(h=>h.key==='X-Robots-Tag').value,'noindex, nofollow, noarchive, nosnippet');
+test('topic pages and old bookmarked routes resolve without a daily view', () => {
+  assert.deepEqual(routeFromHash('#group/two-pointers', groups, legacyRoutes), { group: 'two-pointers', hash: '#group/two-pointers' });
+  assert.deepEqual(routeFromHash('#day/3/learn', groups, legacyRoutes), { group: 'two-pointers', hash: '#group/two-pointers' });
+  for (const hash of ['', '#library', '#infosys', '#day/999/learn', '#group/missing', '#main']) {
+    assert.deepEqual(routeFromHash(hash, groups, legacyRoutes), { group: 'all', hash: '#problems' });
   }
-  for(const source of ['/sixty','/sixty/']) {
-    const index=config.rewrites.findIndex(r=>r.source===source);
-    assert.ok(index>=0 && index<config.rewrites.findIndex(r=>r.source==='/(.*)'));
-    assert.equal(config.rewrites[index].destination,'/sixty.html');
-  }
+  assert.equal(Object.keys(legacyRoutes).length, 60);
 });
 
-function stateFunctions() {
-  const source=read('src/sixty/guide.js');
-  const context=vm.createContext({
-    document:{getElementById:id=>({textContent:JSON.stringify(id==='curriculum-data'?days:id==='support-data'?support:resources)})},
-    localStorage:{getItem:()=>null},Date,Set,Map,Number,Array,Math,JSON,console,
-  });
-  const stop=source.indexOf('function save(');
-  vm.runInContext(source.slice(0,stop)+'\nthis.normalize=normalize;this.defaults=defaults;this.ds=ds;',context);
-  return context;
+function legacyRecord() {
+  return { version: 2, theme: 'light', days: {
+    3: { problemUrls: [problemUrl(problems[0]), 'https://codeforces.com/problemset/problem/1/A', problemUrl(problems[1])], solved: [true, true, false], notes: 'Keep my original notes' },
+    4: { problemUrls: [problemUrl(problems[1])], solved: [true] },
+  } };
 }
 
-test('old two-problem backups preserve notes without falsely completing new assignments', () => {
-  const {normalize}=stateFunctions();
-  const saved=normalize({version:1,app:'sixty-java-dsa',days:{1:{solved:[true,true],checks:[true,true,true],complete:true,notes:'keep my reasoning',confidence:'review'}}});
-  assert.equal(saved.version,2);
-  assert.deepEqual(Array.from(saved.days[1].solved),[false,false,false]);
-  assert.equal(saved.days[1].complete,false);
-  assert.equal(saved.days[1].notes,'keep my reasoning');
-  assert.equal(saved.days[1].confidence,'review');
+test('existing solve credits migrate by URL, retaining the original record', () => {
+  const legacy = legacyRecord();
+  const original = JSON.stringify(legacy);
+  const progress = normalizeProgress(null, groups, legacy);
+  assert.equal(progress.theme, 'light');
+  assert.equal(progress.solved['two-sum'], true);
+  assert.equal(progress.solved['valid-anagram'], true);
+  assert.equal(Object.keys(progress.solved).length, 2);
+  assert.equal(JSON.stringify(legacy), original);
+  const changed = applyProgressChange(progress, { slug: 'two-sum', solved: false }, groups);
+  assert.equal(normalizeProgress(changed, groups, legacy).solved['two-sum'], false);
+  assert.equal(progress.solved['two-sum'], true);
 });
 
-test('new backups match solved state by problem URL, not array position', () => {
-  const {normalize}=stateFunctions();
-  const urls=days[0].problems.map(p=>p.url);
-  const saved=normalize({version:2,days:{1:{problemUrls:[urls[2],urls[0],urls[1]],solved:[true,false,true],hints:[3,0,1],checks:[true,true,true],complete:true}}});
-  assert.deepEqual(Array.from(saved.days[1].solved),[false,true,true]);
-  assert.deepEqual(Array.from(saved.days[1].hints),[0,1,3]);
-  assert.equal(saved.days[1].complete,false);
+test('progress accepts only known questions, booleans and supported themes', () => {
+  const progress = normalizeProgress({ version: 1, app: 'sixty-problems', theme: 'pink', solved: { 'two-sum': 'true', 'valid-anagram': true, 'not-a-question': true, '__proto__': true } }, groups);
+  assert.equal(progress.theme, 'dark');
+  assert.deepEqual(progress.solved, { 'valid-anagram': true });
+  assert.deepEqual(applyProgressChange(progress, { slug: 'unknown', solved: true }, groups), progress);
+  assert.deepEqual(applyProgressChange(progress, { slug: 'two-sum', solved: 'yes' }, groups), progress);
 });
 
-test('third problem is required for completion; malformed hints and steps are bounded', () => {
-  const {normalize}=stateFunctions();
-  const saved=normalize({version:2,days:{1:{problemUrls:days[0].problems.map(p=>p.url),solved:[true,true],checks:[true,true,true],complete:true,hints:[-5,200,1.5],step:200}}});
-  assert.equal(saved.days[1].complete,false);
-  assert.deepEqual(Array.from(saved.days[1].hints),[0,3,1]);
-  assert.equal(saved.days[1].step,days[0].dryRun.steps.length-1);
+test('standalone page contains only the problem interface and keeps noindex routing', () => {
+  execFileSync(process.execPath, ['scripts/build-sixty.mjs']);
+  const html = read('public/sixty.html');
+  assert.match(html, /name="robots" content="noindex, nofollow, noarchive, nosnippet"/);
+  assert.match(html, /id="problem-data"/);
+  assert.ok(!html.includes('googletagmanager.com'));
+  assert.ok(!/curriculum-data|support-data|SP-L3 plan|Daily guide|Plan & progress|Start date|Back up ↗|CS\/SQL/.test(html));
+  assert.ok(!read('public/sitemap.xml').includes('/sixty'));
+  const config = JSON.parse(read('vercel.json'));
+  for (const source of ['/sixty', '/sixty/', '/sixty.html', '/sixty/(.*)']) {
+    assert.equal(config.headers.find(r => r.source === source).headers.find(h => h.key === 'X-Robots-Tag').value, 'noindex, nofollow, noarchive, nosnippet');
+  }
+  for (const source of ['/sixty', '/sixty/']) {
+    const index = config.rewrites.findIndex(r => r.source === source);
+    assert.ok(index < config.rewrites.findIndex(r => r.source === '/(.*)'));
+    assert.equal(config.rewrites[index].destination, '/sixty.html');
+  }
 });
 
-// Run the actual event handlers with independent page state and shared storage.
-function openGuide(storage=new Map(),hash='#day/1/reflect') {
-  const elements=new Map(),events={document:new Map(),window:new Map()},timers=new Map();
-  let nextTimer=0,writes=0;
-  const element=id=>{
-    if(!elements.has(id))elements.set(id,{
-      textContent:JSON.stringify(id==='curriculum-data'?days:id==='support-data'?support:resources),
-      innerHTML:'',dataset:{},style:{},classList:{toggle(){},add(){},remove(){}},
-      setAttribute(){},close(){},addEventListener(type,fn){events.document.set(id+':'+type,[fn]);},
+// Exercise the shipped event handlers with separate tabs sharing the same storage.
+function openLibrary(storage = new Map(), hash = '#problems', failStorage = false) {
+  const elements = new Map(), listeners = new Map();
+  const element = id => {
+    if (!elements.has(id)) elements.set(id, {
+      textContent: id === 'problem-data' ? JSON.stringify(collection) : id === 'legacy-route-data' ? JSON.stringify(legacyRoutes) : '',
+      innerHTML: '', value: '', hidden: false, dataset: {}, style: {},
+      setAttribute(name, value) { this[name] = value; },
+      focus() {}, addEventListener(type, fn) { listeners.set(id + ':' + type, fn); },
     });
     return elements.get(id);
   };
-  const on=(scope)=>(type,fn)=>scope.set(type,[...(scope.get(type)||[]),fn]);
-  const document={getElementById:element,documentElement:{dataset:{}},activeElement:null,
-    querySelector:()=>null,visibilityState:'visible',addEventListener:on(events.document)};
-  const context=vm.createContext({document,location:{hash},console,
-    localStorage:{getItem:key=>storage.get(key)||null,setItem:(key,value)=>{writes++;storage.set(key,value);}},
-    window:{addEventListener:on(events.window),scrollTo(){},confirm:()=>true,innerWidth:1200},
-    setTimeout:fn=>{const id=++nextTimer;timers.set(id,fn);return id;},
-    clearTimeout:id=>timers.delete(id),setInterval(){},
+  const location = { hash };
+  const context = vm.createContext({
+    document: { getElementById: element, documentElement: { dataset: {} }, addEventListener(type, fn) { listeners.set('document:' + type, fn); }, activeElement: null, querySelector() { return null; } },
+    location, history: { replaceState(_state, _title, next) { location.hash = next; } },
+    window: { addEventListener(type, fn) { listeners.set('window:' + type, fn); }, scrollTo() {} },
+    localStorage: { getItem(key) { if (failStorage) throw Error('disabled'); return storage.get(key) ?? null; }, setItem(key, value) { if (failStorage) throw Error('disabled'); storage.set(key, value); } },
+    console,
   });
-  vm.runInContext(read('src/sixty/guide.js')+'\n'+read('src/sixty/infosys.js'),context);
-  return {storage,document,element,timers,get writes(){return writes;},
-    state:()=>JSON.parse(vm.runInContext('JSON.stringify(state)',context)),
-    dispatch:async(scope,type,ev={})=>{for(const fn of events[scope].get(type)||[])await fn(ev);},
-    check:async(index,checked=true)=>{for(const fn of events.document.get('change')||[])await fn({target:{dataset:{check:'solved',index:String(index)},checked}});},
-    note:async value=>{for(const fn of events.document.get('input')||[])await fn({target:{id:'day-notes',value}});},
-    action:async action=>{for(const fn of events.document.get('click')||[])await fn({target:{closest:selector=>selector==='[data-action]'?{dataset:{action}}:null}});},
+  vm.runInContext(read('src/sixty/model.mjs').replace(/^export /gm, '') + '\n' + read('src/sixty/library.js'), context);
+  return {
+    storage, element, location,
+    change(slug, solved) { listeners.get('document:change')({ target: { dataset: { problem: slug }, checked: solved } }); },
+    sync() { listeners.get('window:storage')({ key: 'sixty-problems-v1' }); },
+    input(query) { const input = element('search'); input.value = query; listeners.get('search:input')({ target: input }); },
   };
 }
-const storedState=storage=>JSON.parse(storage.get('sixty-java-dsa-v2'));
+const stored = storage => JSON.parse(storage.get('sixty-problems-v1'));
 
-test('an unchanged stale tab cannot erase newer notes or solved checks on unload', async()=>{
-  const first=openGuide(),stale=openGuide(first.storage);
-  await first.note('Keep this reasoning');await first.check(0);
-  await stale.dispatch('window','beforeunload');
-  assert.equal(storedState(first.storage).days[1].notes,'Keep this reasoning');
-  assert.equal(storedState(first.storage).days[1].solved[0],true);
+test('stale tabs merge individual solve changes; unchecked state survives reload', () => {
+  const first = openLibrary(), second = openLibrary(first.storage);
+  first.change('two-sum', true); second.change('valid-anagram', true);
+  assert.equal(stored(first.storage).solved['two-sum'], true);
+  assert.equal(stored(first.storage).solved['valid-anagram'], true);
+  first.change('two-sum', false); second.sync();
+  assert.equal(stored(first.storage).solved['two-sum'], false);
+  assert.match(openLibrary(first.storage).element('progress-count').textContent, /1\s*\/\s*200/);
 });
 
-test('independent edits in stale tabs merge at individual checkpoint level', async()=>{
-  const first=openGuide(),second=openGuide(first.storage);
-  await first.check(0);await second.check(1);await first.check(2);
-  await second.check(1,false);
-  assert.deepEqual(storedState(first.storage).days[1].solved,[true,false,true]);
+test('legacy migration writes the new key without changing notes or old backups', () => {
+  const original = JSON.stringify(legacyRecord());
+  const storage = new Map([['sixty-java-dsa-v2', original]]);
+  const page = openLibrary(storage, '#day/3/learn');
+  assert.equal(page.location.hash, '#group/two-pointers');
+  assert.equal(storage.get('sixty-java-dsa-v2'), original);
+  assert.equal(stored(storage).solved['two-sum'], true);
+  assert.match(page.element('main').innerHTML, /Container With Most Water/);
+  assert.ok(!page.element('main').innerHTML.includes('Daily guide'));
 });
 
-test('storage notifications synchronize pages without bouncing last-day writes', async()=>{
-  const first=openGuide(),second=openGuide(first.storage,'#day/2/learn');
-  await first.note('Shared note');await first.check(0);
-  const writes=second.writes;
-  await second.dispatch('window','storage',{key:'sixty-java-dsa-v2'});
-  assert.equal(second.state().days[1].notes,'Shared note');
-  assert.equal(second.state().days[1].solved[0],true);
-  assert.equal(second.writes,writes);
-});
-
-test('reset replaces progress and stale pending notes cannot resurrect it', async()=>{
-  const first=openGuide(),second=openGuide(first.storage);
-  await first.check(0);await second.note('Pending in the older tab');
-  await first.action('reset');await second.dispatch('window','pagehide');
-  assert.deepEqual(storedState(first.storage).days[1].solved,[false,false,false]);
-  assert.equal(storedState(first.storage).days[1].notes,'');
-});
-
-test('backup restore replaces saved progress even when another tab has older edits', async()=>{
-  const first=openGuide(),second=openGuide(first.storage);
-  await first.check(0);await second.note('Old pending note');
-  const backup={version:2,app:'sixty-java-dsa',days:{1:{problemUrls:days[0].problems.map(p=>p.url),solved:[false,true,false],notes:'Restored note'}}};
-  await first.dispatch('document','import-file:change',{target:{files:[{size:1000,text:async()=>JSON.stringify(backup)}],value:'backup.json'}});
-  await second.dispatch('window','beforeunload');
-  assert.deepEqual(storedState(first.storage).days[1].solved,[false,true,false]);
-  assert.equal(storedState(first.storage).days[1].notes,'Restored note');
-});
-
-test('hiding a page or navigating away flushes notes before the debounce timer', async()=>{
-  for(const event of ['visibilitychange','pagehide']){
-    const guide=openGuide();await guide.note('Typed just before leaving');
-    assert.equal(storedState(guide.storage).days[1].notes,'');
-    guide.document.visibilityState='hidden';
-    await guide.dispatch(event==='pagehide'?'window':'document',event);
-    assert.equal(storedState(guide.storage).days[1].notes,'Typed just before leaving');
-    assert.equal(guide.timers.size,0);
-  }
-});
-
-test('first save preserves legacy notes and recovers from malformed stored JSON', async()=>{
-  const legacy=new Map([['sixty-java-dsa-v1',JSON.stringify({version:1,days:{1:{notes:'Legacy reasoning',solved:[true,true]}}})]]);
-  const migrated=openGuide(legacy);await migrated.check(2);
-  assert.equal(storedState(legacy).days[1].notes,'Legacy reasoning');
-  assert.deepEqual(storedState(legacy).days[1].solved,[false,false,true]);
-  const broken=new Map([['sixty-java-dsa-v2','{broken']]);
-  const recovered=openGuide(broken);await recovered.check(0);
-  assert.equal(storedState(broken).days[1].solved[0],true);
-});
-
-// Break caught: reassigned problems must not inherit learning checks from the old lesson.
-test('changed assignments retain matching solves and notes but reopen learning checks', () => {
-  const {normalize}=stateFunctions();
-  const urls=days[0].problems.map(p=>p.url);
-  const saved=normalize({version:2,days:{1:{problemUrls:[urls[0],urls[1],'https://leetcode.com/problems/two-sum/'],solved:[true,true,true],checks:[true,true,true],complete:true,notes:'Keep my explanation'}}});
-  assert.deepEqual(Array.from(saved.days[1].solved),[true,true,false]);
-  assert.deepEqual(Array.from(saved.days[1].checks),[false,false,false]);
-  assert.equal(saved.days[1].notes,'Keep my explanation');
-  assert.equal(saved.days[1].complete,false);
-});
-
-// Break caught: the new plan must be reachable through the real route dispatcher.
-test('SP-L3 route renders the target plan and daily guides expose their interview sprint', () => {
-  const guide=openGuide(new Map(),'#infosys');
-  assert.match(guide.element('main').innerHTML,/SP-L3/);
-  assert.match(guide.element('main').innerHTML,/360|Six hours|6 hours/);
-  const day=openGuide(new Map(),'#day/1/learn');
-  assert.match(day.element('main').innerHTML,/CS.*design sprint/);
+test('search renders an empty result and unavailable storage leaves the list usable', () => {
+  const page = openLibrary(new Map(), '#problems', true);
+  page.input('no-such-problem');
+  assert.match(page.element('main').innerHTML, /No problems found/);
+  page.input('two sum');
+  assert.match(page.element('main').innerHTML, /Two Sum/);
+  page.change('two-sum', true);
+  assert.match(page.element('save-status').textContent, /unavailable/);
+  assert.match(page.element('progress-count').textContent, /1\s*\/\s*200/);
 });
