@@ -824,5 +824,67 @@
       "title": "A thresholded permutation DAG",
       "body": "For Part 1 Q11, feasibility increases with allowed index distance k. Process positions by increasing permutation value and query the best DP among eligible earlier-valued positions within distance k; a range-max structure supports the query. Prove the feasibility bound before binary-searching k."
     }
+  ],
+  "collatedAnchors": [
+    {
+      "paper": "Collated Set 1",
+      "reference": "p 61 · Q19",
+      "topic": "Maximum average in a fixed-length window",
+      "days": "07–12"
+    },
+    {
+      "paper": "Collated Set 1",
+      "reference": "p 113 · Q5",
+      "topic": "Tree height from a parent array",
+      "days": "43–48"
+    },
+    {
+      "paper": "Collated Set 1",
+      "reference": "p 364",
+      "topic": "Weighted non-overlapping interval scheduling",
+      "days": "16–18, 31–42"
+    },
+    {
+      "paper": "Collated Set 1",
+      "reference": "p 417 · Q22",
+      "topic": "Kth largest in a BST",
+      "days": "43–48"
+    },
+    {
+      "paper": "Collated Set 1",
+      "reference": "p 516 · Q1/Q2",
+      "topic": "LRU structures and sorted-list merging",
+      "days": "19–24 + LLD sprint"
+    },
+    {
+      "paper": "Collated Set 2",
+      "reference": "pp 107–108",
+      "topic": "Minimum window with required character multiplicities",
+      "days": "07–12"
+    },
+    {
+      "paper": "Collated Set 2",
+      "reference": "pp 112–114 · Q36/Q37",
+      "topic": "House robber and maximum-product subarray",
+      "days": "31–36"
+    },
+    {
+      "paper": "Collated Set 2",
+      "reference": "p 145 · Q108",
+      "topic": "One-pass sort of 0, 1, 2 with constant space",
+      "days": "01–06"
+    },
+    {
+      "paper": "Collated Set 2",
+      "reference": "p 146 · Q112",
+      "topic": "Detect and remove a linked-list loop",
+      "days": "19–24"
+    },
+    {
+      "paper": "Collated Set 2",
+      "reference": "p 169 · Q155/Q156",
+      "topic": "Word break DP and N-Queens backtracking",
+      "days": "25–30, 31–42"
+    }
   ]
 }
