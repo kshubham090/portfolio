@@ -84,11 +84,15 @@ The repository is configured for Vercel. Review a preview deployment before merg
 
 ### LifeAtlas pitch preview
 
-`/for-lifeatlas` serves an independent LifeAtlas homepage redesign as a standalone static document. It includes a welcome notice with Agree and proceed and a Decline link back to the portfolio. The page, slash alias, direct HTML and nested assets send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; HTML repeats the directive. This public preview is absent from navigation, sitemap and `llms.txt`.
+`/for-lifeatlas` serves an independent LifeAtlas homepage redesign through a Vercel Node function. It includes a welcome notice with Agree and proceed and a Decline link back to the portfolio. The page, slash alias, direct HTML and nested assets send `X-Robots-Tag: noindex, nofollow, noarchive, nosnippet`; HTML repeats the directive. This public preview is absent from navigation, sitemap and `llms.txt`.
 
-`public/for-lifeatlas/` contains the frozen 7 December 2026 Vite build and its isolated assets, copied unchanged from the LifeAtlas redesign project. Its Vite base is `/for-lifeatlas/`. Replace the whole directory with a reviewed build when updating it; do not mix hashed assets from different builds. The portfolio build copies these files without importing their JavaScript, styles or dependencies into the portfolio application. Exact Vercel rewrites precede the portfolio fallback.
+`content/lifeatlas/active/` contains the unchanged frozen Vite build, with base `/for-lifeatlas/`. These files are outside public static output, so direct asset requests cannot bypass the function. `active-manifest.json` allowlists their names and records their SHA256 hashes. Vercel's `includeFiles` bundles this private directory for `api/lifeatlas.ts`; the portfolio application imports none of its UI or dependencies.
 
-For updates, check both entry aliases, direct HTML, query/hash navigation, asset and font responses, the notice actions, and phone/desktop layouts. Verify the Vercel response headers on a deployment; the local Vite server does not apply `vercel.json`.
+`release.json` contains one fixed UTC `activatedAt` timestamp for the release. All visitors share the seven-day interval starting at that instant; later redeployments retain it. Missing, invalid or future activation is closed. After the deadline, page aliases return the self-contained `expired.html` with HTTP 410 and active assets return 410 without their content. Browser, CDN and Vercel-CDN caching are disabled on every function response. URL arguments, browser dates, cookies, range requests and conditional requests cannot extend the window. No scheduled reactivation is configured.
+
+The function adds a nonvisual lifecycle guard to served active HTML. `/api/lifeatlas?status=1` reports server availability; focus, visibility and periodic checks return already-open tabs to the expired page. Three consecutive status errors use `/for-lifeatlas/expired`, a fixed 410 document without the guard, to avoid reload loops. The stored active HTML and other assets remain byte-identical to the approved build. The contact-owner action points to `https://www.shubham.cv/#contact`.
+
+For updates, replace the complete approved active build and manifest together, supply the self-contained expired HTML, and deliberately set the release timestamp once. Run `npm test` and `npm run build`; verify aliases, nested assets, status/API access, cache/indexing headers, and active/expired boundary behavior. Use `vercel dev` for local function routing; Vite alone does not serve this private prefix. Preserve unrelated routes and verify the public deployment after release.
 
 ## Sixty: unlisted Java DSA study guide
 
