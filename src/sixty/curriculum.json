@@ -5,7 +5,7 @@
     "title": "Carry only the useful history",
     "subtitle": "Running optima and information from both sides",
     "level": "Build",
-    "minutes": 140,
+    "minutes": 240,
     "why": "Array scans become useful interview tools when you can explain exactly what information each position needs.",
     "objectives": [
       "Derive a best-segment-ending-here invariant.",
@@ -97,7 +97,7 @@
     "title": "Turn segments into prefix relationships",
     "subtitle": "Frequency maps, first occurrences, and transformed values",
     "level": "Build",
-    "minutes": 150,
+    "minutes": 240,
     "why": "Prefix relationships handle signed values that break the monotonicity required by many sliding windows.",
     "objectives": [
       "Count equal prefix differences.",
@@ -189,7 +189,7 @@
     "title": "Make two pointers earn their movement",
     "subtitle": "Sorted-value elimination and geometric bounds",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Two pointers are useful only when moving one boundary eliminates candidates by a provable rule.",
     "objectives": [
       "Justify pointer movement rather than guessing it.",
@@ -281,7 +281,7 @@
     "title": "Reuse prefixes beyond ordinary sums",
     "subtitle": "XOR cancellation and modular equivalence",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Recognizing an algebraic prefix relation avoids treating every array condition as a new algorithm.",
     "objectives": [
       "Relate XOR intervals to pairs of prefix XORs.",
@@ -373,7 +373,7 @@
     "title": "Compress arithmetic information",
     "subtitle": "GCD states and windows over prime factors",
     "level": "Stretch",
-    "minutes": 190,
+    "minutes": 240,
     "why": "Arithmetic constraints can still reduce to small state sets or monotone windows when their structure is made explicit.",
     "objectives": [
       "Compress repeated GCD outcomes from earlier subarrays.",
@@ -464,7 +464,7 @@
     "title": "Array checkpoint: choose the invariant",
     "subtitle": "Circular segments and earliest-prefix constraints",
     "level": "Checkpoint",
-    "minutes": 215,
+    "minutes": 240,
     "why": "This checkpoint tests whether you can select an invariant from an unfamiliar condition rather than imitate yesterday’s code.",
     "objectives": [
       "Reduce circular structure to linear scans.",
@@ -556,7 +556,7 @@
     "title": "Maintain a valid character window",
     "subtitle": "Frequency updates and fixed-size multisets",
     "level": "Build",
-    "minutes": 145,
+    "minutes": 240,
     "why": "String windows reuse array techniques, but repeated characters make the exact validity invariant especially important.",
     "objectives": [
       "Shrink until uniqueness is restored.",
@@ -648,7 +648,7 @@
     "title": "Count what a window still needs",
     "subtitle": "Minimum cover and distinct-character constraints",
     "level": "Connect",
-    "minutes": 160,
+    "minutes": 240,
     "why": "Coverage and distinct-count questions share the same boundaries but use different definitions of validity.",
     "objectives": [
       "Track unmet target frequencies for a covering window.",
@@ -740,7 +740,7 @@
     "title": "Spend a nonnegative window budget",
     "subtitle": "Position costs and majority-character replacement",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Many apparent string-transformation tasks become linear windows when extending a candidate only adds nonnegative cost.",
     "objectives": [
       "Convert paired characters into per-position costs.",
@@ -832,7 +832,7 @@
     "title": "Choose a stable character signature",
     "subtitle": "Grouping anagrams and tracking all anagram windows",
     "level": "Build",
-    "minutes": 140,
+    "minutes": 240,
     "why": "A canonical signature converts a relationship between whole strings into equality between compact keys.",
     "objectives": [
       "Build unambiguous frequency-based keys.",
@@ -924,7 +924,7 @@
     "title": "Compare substrings without copying them",
     "subtitle": "Prefix hashes, normalization, and collision checks",
     "level": "Stretch",
-    "minutes": 180,
+    "minutes": 240,
     "why": "Hashing is a useful extension when many substring comparisons dominate a solution, provided its probabilistic limits are understood.",
     "objectives": [
       "Encode a length-10 DNA window exactly with 20 bits.",
@@ -1016,7 +1016,7 @@
     "title": "String and array checkpoint: count valid windows",
     "subtitle": "Exactly-K distinct values and balanced replacement windows",
     "level": "Checkpoint",
-    "minutes": 215,
+    "minutes": 240,
     "why": "Both exercises ask which starts or replacement intervals satisfy a frequency constraint. The data type changes; the window invariant is still the main design decision.",
     "objectives": [
       "Count exactly K distinct values through two at-most counts.",
@@ -1107,7 +1107,7 @@
     "title": "Search for a boundary, not just a value",
     "subtitle": "Lower bounds and rotated sorted ranges",
     "level": "Build",
-    "minutes": 150,
+    "minutes": 240,
     "why": "A stable binary-search invariant prevents off-by-one failures and extends naturally to answer-space search.",
     "objectives": [
       "Find first and last valid positions.",
@@ -1199,7 +1199,7 @@
     "title": "Recover ordering after rotation",
     "subtitle": "Use sorted order for pairs, then recover searchable order after rotation",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Rotation preserves useful order, but duplicates can erase the evidence needed to discard half of the search range.",
     "objectives": [
       "Locate the minimum pivot in a rotated sequence.",
@@ -1290,7 +1290,7 @@
     "title": "Binary-search a feasible answer",
     "subtitle": "Monotone capacity checks and greedy partitioning",
     "level": "Connect",
-    "minutes": 165,
+    "minutes": 240,
     "why": "Some optimization problems become simpler when you test a proposed answer instead of constructing the optimum directly.",
     "objectives": [
       "State a monotone feasibility predicate.",
@@ -1382,7 +1382,7 @@
     "title": "Invert minimum and maximum constraints",
     "subtitle": "Spacing placement and consecutive availability",
     "level": "Stretch",
-    "minutes": 165,
+    "minutes": 240,
     "why": "Answer search also handles true-to-false predicates, provided the bound updates match the direction of feasibility.",
     "objectives": [
       "Search for the last feasible distance.",
@@ -1474,7 +1474,7 @@
     "title": "Prove an interval greedy choice",
     "subtitle": "Earliest finishes and shared intersection points",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Interval problems are a good place to practice exchange arguments rather than memorizing a sort order.",
     "objectives": [
       "Choose a sort key from the objective.",
@@ -1566,7 +1566,7 @@
     "title": "Search checkpoint: defend the decision rule",
     "subtitle": "Shipping capacity and ordered interval insertion",
     "level": "Checkpoint",
-    "minutes": 215,
+    "minutes": 240,
     "why": "This checkpoint combines monotone optimization with order-preserving interval reasoning and asks for explicit correctness arguments.",
     "objectives": [
       "Build a capacity checker from the shipping rules.",
@@ -1650,7 +1650,11 @@
       "Solve both without consulting a saved template.",
       "Test a new interval that absorbs every existing interval.",
       "Write a short proof of the shipping checker’s minimum-day count."
-    ]
+    ],
+    "mock": {
+      "duration": 180,
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
+    }
   },
   {
     "day": 19,
@@ -1658,7 +1662,7 @@
     "title": "Let a stack remember unresolved boundaries",
     "subtitle": "Next-greater events and histogram spans",
     "level": "Build",
-    "minutes": 160,
+    "minutes": 240,
     "why": "A monotonic stack avoids repeatedly scanning forward by resolving waiting indices only when their answer becomes known.",
     "objectives": [
       "Store indices whose next greater value is unresolved.",
@@ -1751,7 +1755,7 @@
     "title": "Keep only candidates that can still win",
     "subtitle": "Monotonic deques with time and value constraints",
     "level": "Stretch",
-    "minutes": 180,
+    "minutes": 240,
     "why": "A deque can discard candidates that are both older and no better, giving linear solutions even when ordinary windows fail.",
     "objectives": [
       "Separate expired candidates from dominated candidates.",
@@ -1844,7 +1848,7 @@
     "title": "Find structure in a repeated walk",
     "subtitle": "Floyd’s meeting point and cycle entry",
     "level": "Connect",
-    "minutes": 160,
+    "minutes": 240,
     "why": "Cycle detection applies to linked pointers and to arrays that define a next-state function.",
     "objectives": [
       "Distinguish detecting a cycle from locating its entry.",
@@ -1936,7 +1940,7 @@
     "title": "Rewire lists while preserving access",
     "subtitle": "Complete-group reversal and deep copying",
     "level": "Stretch",
-    "minutes": 180,
+    "minutes": 240,
     "why": "Pointer tasks become safer when each mutation preserves a named route to the unprocessed data.",
     "objectives": [
       "Verify a full group before reversing it.",
@@ -2028,7 +2032,7 @@
     "title": "Keep a small frontier in a heap",
     "subtitle": "Multiway merging and bounded top-K selection",
     "level": "Build",
-    "minutes": 155,
+    "minutes": 240,
     "why": "A heap is useful when the next answer must be chosen repeatedly from a changing but limited candidate frontier.",
     "objectives": [
       "Represent one frontier node from each sorted source.",
@@ -2117,93 +2121,93 @@
   {
     "day": 24,
     "phase": "structures",
-    "title": "Structure checkpoint: synchronize two invariants",
-    "subtitle": "Recency order and greedy heap scheduling",
+    "title": "Update range aggregates without rescanning",
+    "subtitle": "Fenwick trees, coordinate compression, and segment-tree merges",
     "level": "Checkpoint",
-    "minutes": 215,
-    "why": "More realistic data-structure questions require a map or heap to stay consistent with a second ordering rule.",
+    "minutes": 240,
+    "why": "Range-query structures close a gap in the original list and prepare you for harder online-query variants. They are a stretch priority after prefix sums, not a guaranteed Infosys question.",
     "objectives": [
-      "Maintain lookup and recency together.",
-      "Remove and reinsert nodes without stale map entries.",
-      "Schedule repeated characters while preventing adjacent equality."
+      "Distinguish static prefixes from mutable range aggregates.",
+      "Compress arbitrary values while preserving order and duplicate ranks.",
+      "Define exactly what an internal segment-tree node stores."
     ],
     "lesson": [
       {
-        "title": "Two views of one cache",
-        "body": "An LRU cache needs a map for direct lookup and a doubly linked list for recency. Every successful access moves the corresponding node to the most-recent end."
+        "title": "A Fenwick tree stores overlapping prefixes",
+        "body": "At index i, store the sum over the last lowbit(i) positions. An update climbs with i += i & -i; a prefix query descends with i -= i & -i. Use one-based indices and derive a range sum as prefix(r) - prefix(l - 1)."
       },
       {
-        "title": "Hold the previous choice aside",
-        "body": "To reorganize characters, choose the most frequent available character while temporarily withholding the character used immediately before. Return that previous character to the heap only after a different one is chosen."
+        "title": "Count smaller values from right to left",
+        "body": "Sort the distinct values and assign increasing ranks. Scan the original array from right to left. Query rank - 1 before inserting the current rank, so equal values never count as strictly smaller."
       },
       {
-        "title": "Check feasibility first",
-        "body": "No arrangement can separate a character appearing more than ceil(n/2) times. This bound provides an early rejection and a useful correctness check for the produced schedule."
+        "title": "A merge rule belongs to the problem",
+        "body": "A normal segment tree can combine sums or maxima. Xenia and Bit Operations alternates OR and XOR by height above the leaves; do not reuse one operation at every node. A point update changes one root-to-leaf path."
       }
     ],
     "problems": [
       {
-        "title": "LRU Cache",
-        "brief": "Implement get and put with positive capacity; successful gets and writes make a key most recent, and excess capacity evicts the least recently used key.",
+        "title": "Range Sum Query - Mutable",
+        "url": "https://leetcode.com/problems/range-sum-query-mutable/",
+        "platform": "LeetCode",
         "difficulty": "Medium",
-        "target": "O(1) average time per operation, O(capacity) space",
+        "brief": "Support point updates and inclusive range-sum queries on an integer array.",
+        "target": "O(log n) per update/query, O(n) space",
         "hints": [
-          "Use a HashMap from key to list node.",
-          "Use a doubly linked list with dummy endpoints for recency.",
-          "Move on access and delete the same evicted key from both structures."
-        ],
-        "url": "https://leetcode.com/problems/lru-cache/",
-        "platform": "LeetCode"
+          "A static prefix array makes each update too expensive.",
+          "Use a one-based Fenwick tree; replace a value by adding its delta.",
+          "Compute sumRange(l,r) as prefix(r+1)-prefix(l)."
+        ]
       },
       {
-        "title": "Reorganize String",
-        "brief": "Rearrange a lowercase string so no equal letters are adjacent, or return an empty string if impossible.",
-        "difficulty": "Medium",
-        "target": "O(n log σ) time, O(σ) working space",
+        "title": "Count of Smaller Numbers After Self",
+        "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/",
+        "platform": "LeetCode",
+        "difficulty": "Hard",
+        "brief": "For each element, count strictly smaller elements to its right; duplicates and negative values are allowed.",
+        "target": "O(n log n) time and O(n) space",
         "hints": [
-          "Count letters and test the maximum-frequency bound.",
-          "Use a max-heap for available letters.",
-          "Hold the previously chosen letter outside the heap until a different letter is appended."
-        ],
-        "url": "https://leetcode.com/problems/reorganize-string/",
-        "platform": "LeetCode"
+          "Scan from right to left so only later elements are stored.",
+          "Coordinate-compress distinct values; equal values must share a rank.",
+          "Query rank-1 before adding the current value to the Fenwick tree."
+        ]
       },
       {
+        "title": "Xenia and Bit Operations",
+        "url": "https://codeforces.com/problemset/problem/339/D",
         "platform": "Codeforces",
-        "title": "Registration System",
-        "brief": "Process requested names made of lowercase letters. Print OK for a name's first registration; for a repeated name, print the original name followed by the smallest positive integer suffix that makes the registration unique.",
-        "difficulty": "1300",
-        "target": "O(total input/output characters) expected time with hashing; O(n) stored names and counters.",
+        "difficulty": "1700",
+        "brief": "Maintain the alternating OR/XOR aggregate of a power-of-two array after point updates.",
+        "target": "O(n) build and O(log n) per update",
         "hints": [
-          "Store the next suffix to use for each requested base name.",
-          "For a new base name, print OK and initialize its next suffix to 1.",
-          "For a repeated base, append its current suffix and increment the counter; the original lowercase-only input rule makes generated digit suffixes distinct."
-        ],
-        "url": "https://codeforces.com/problemset/problem/4/C"
+          "The level immediately above leaves uses OR.",
+          "Alternate OR and XOR for each level above it.",
+          "After replacing a leaf, recompute only its ancestors."
+        ]
       }
     ],
     "traps": [
-      "Updating an existing cache key should not create a second list node.",
-      "Eviction must remove both the list node and its map entry.",
-      "Returning the previous character too soon permits equal neighbors."
+      "A Fenwick update at index zero never advances.",
+      "Query rank-1 to exclude equal values.",
+      "For Xenia, choose OR/XOR from node height, not the index parity."
     ],
     "dryRun": {
-      "input": "LRU capacity=2: put(1,1), put(2,2), get(1), put(3,3), get(2)",
+      "input": "values=[5,2,6,1]; compressed ranks: 1→1, 2→2, 5→3, 6→4",
       "steps": [
-        "After the two puts, key 1 is least recent.",
-        "get(1) returns 1 and moves key 1 to most recent.",
-        "put(3,3) evicts key 2.",
-        "get(2) therefore misses; recency remains 3 then 1."
+        "Read 1: prefix(rank 1 - 1)=0. Insert rank 1.",
+        "Read 6: prefix(3)=1. Insert rank 4.",
+        "Read 2: prefix(1)=1. Insert rank 2.",
+        "Read 5: prefix(2)=2. Insert rank 3; reverse the collected counts."
       ],
-      "answer": "get(1)=1; get(2)=-1; retained keys are 1 and 3"
+      "answer": "Counts of smaller elements to the right: [2,1,1,0]."
     },
-    "takeaway": "When two structures represent the same objects, each operation must preserve both views atomically at the algorithm level.",
-    "recall": "List every link and map update needed to evict one cache entry.",
-    "javaTip": "For learning, implement the HashMap-plus-doubly-linked-list design explicitly before comparing it with LinkedHashMap access-order mode.",
+    "takeaway": "Use prefixes when data is static; use a range-query structure when updates must remain cheap.",
+    "recall": "Why does a right-to-left Fenwick scan query rank-1 before updating rank?",
+    "javaTip": "Use long[] for sums that may exceed int. Deduplicate sorted values before assigning ranks, and binary-search the same rank for every equal value.",
     "checklist": [
-      "Test repeated writes to one key at capacity 1.",
-      "Verify every reorganized result preserves original letter counts.",
-      "State and check both invariants after each cache operation."
+      "I can explain the lowbit update/query paths.",
+      "I can count duplicates correctly without treating equals as smaller.",
+      "I can derive the segment-tree merge at each height."
     ]
   },
   {
@@ -2212,7 +2216,7 @@
     "title": "Draw the choices before writing recursion",
     "subtitle": "Subset trees, combination bounds, and duplicate control",
     "level": "Build",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Recursion becomes manageable when every call has a precise remaining-choice set and each root-to-leaf path has a clear meaning.",
     "objectives": [
       "Define the start index as the remaining-choice boundary.",
@@ -2301,93 +2305,93 @@
   {
     "day": 26,
     "phase": "recursion",
-    "title": "Make duplicate permutations impossible",
-    "subtitle": "Used indices and frequency-state recursion",
+    "title": "Share prefixes and branch only when needed",
+    "subtitle": "Tries, wildcard search, and one-character mismatch queries",
     "level": "Connect",
-    "minutes": 165,
-    "why": "Permutation problems allow every unused candidate at each depth, so duplicate control must match that different choice structure.",
+    "minutes": 240,
+    "why": "Tries were missing from the original curriculum. A HackWithInfy interview account explicitly mentions tries; learn the structure and its search invariant before adding wildcard branches.",
     "objectives": [
-      "Track which input positions are already used.",
-      "Use frequencies when equal copies are interchangeable.",
-      "Count nonempty prefixes without storing every generated string."
+      "Store a terminal marker separately from the existence of a prefix.",
+      "Describe recursive search state as node plus character position.",
+      "Bound branching instead of calling every recursive search linear."
     ],
     "lesson": [
       {
-        "title": "Order changes the result",
-        "body": "Unlike combinations, permutations allow remaining candidates from any index. A used array marks membership in the current path while depth determines the next output position."
+        "title": "A prefix is a path",
+        "body": "Each edge consumes one character. Insert creates missing nodes; search must finish at a terminal node. startsWith only needs the path to exist. The empty string is represented by a terminal marker at the root if supported."
       },
       {
-        "title": "Choose equal copies canonically",
-        "body": "After sorting, an unused equal copy should not be chosen before its preceding equal copy at the same depth. This assigns one canonical index ordering to otherwise indistinguishable choices."
+        "title": "A wildcard changes the branching factor",
+        "body": "For a normal character, follow one child. For a dot, try every existing child. The state is (node, position); success requires both consuming all characters and landing on a terminal node. Worst-case work can traverse the trie, not just the pattern length."
       },
       {
-        "title": "Counts remove identity",
-        "body": "For letter tiles, recurse on remaining character frequencies. Choosing one available letter creates one new nonempty sequence, then recursion counts all its extensions."
+        "title": "Track whether the mismatch was spent",
+        "body": "For Watto and Mechanism, search strings of the same length with exactly one changed character over a three-letter alphabet. Carry a usedMismatch boolean, try at most one differing edge, and accept only when that mismatch has been used."
       }
     ],
     "problems": [
       {
-        "title": "Permutations II",
-        "brief": "Return all distinct full-length permutations of an integer array that may contain duplicates.",
+        "title": "Implement Trie (Prefix Tree)",
+        "url": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+        "platform": "LeetCode",
         "difficulty": "Medium",
-        "target": "O(n·n!) worst-case output-sensitive time, O(n) recursion state",
+        "brief": "Implement insert, exact-word search, and prefix search for lowercase English strings.",
+        "target": "O(L) per operation; space proportional to stored prefix nodes",
         "hints": [
-          "Sort and use a boolean used array.",
-          "At each position, try every unused index.",
-          "Skip an equal index when its previous equal index is not currently used."
-        ],
-        "url": "https://leetcode.com/problems/permutations-ii/",
-        "platform": "LeetCode"
+          "Create nodes only along missing character edges.",
+          "Keep a boolean terminal flag at the word endpoint.",
+          "Exact search checks terminal; prefix search only checks the path."
+        ]
       },
       {
-        "title": "Letter Tile Possibilities",
-        "brief": "Given a multiset of uppercase letter tiles, count all distinct nonempty sequences using each physical tile at most once.",
+        "title": "Design Add and Search Words Data Structure",
+        "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+        "platform": "LeetCode",
         "difficulty": "Medium",
-        "target": "Output-state-dependent exponential time; O(σ+n) recursion state",
+        "brief": "Add words and search patterns whose dot characters match any single letter.",
+        "target": "O(L) insertion; wildcard search bounded by visited trie nodes",
         "hints": [
-          "Equal tiles need counts, not separate identities.",
-          "For each positive count, consume one letter.",
-          "Add one for this prefix plus the recursive extension count, then restore the frequency."
-        ],
-        "url": "https://leetcode.com/problems/letter-tile-possibilities/",
-        "platform": "LeetCode"
+          "Store words in a trie rather than scanning every word.",
+          "At a dot recursively try each existing child.",
+          "Accept only at the end of the pattern on a terminal node."
+        ]
       },
       {
+        "title": "Watto and Mechanism",
+        "url": "https://codeforces.com/problemset/problem/514/C",
         "platform": "Codeforces",
-        "title": "Permutations",
-        "brief": "Given n digit strings of the same length k, apply one shared permutation of digit positions to every string. Minimize the difference between the largest and smallest resulting numeric values; leading zeros are allowed.",
-        "difficulty": "1400",
-        "target": "O(k!·n·k) time and O(k) permutation-generation space, excluding the stored input.",
+        "difficulty": "2000",
+        "brief": "For every query over a,b,c, determine whether a stored string of equal length differs at exactly one position.",
+        "target": "Trie search visits bounded nodes; alternatively hashing uses O(L) expected checks with collision precautions",
         "hints": [
-          "The permutation rearranges columns, not the list of numbers.",
-          "Generate each permutation of positions 0 through k-1 exactly once.",
-          "Build every transformed value under that permutation, then update the minimum of maxValue-minValue."
-        ],
-        "url": "https://codeforces.com/problemset/problem/124/B"
+          "Track both the character position and whether a mismatch is already used.",
+          "Matching edges preserve the flag; a differing edge is allowed only once.",
+          "At the end require a terminal node and usedMismatch=true."
+        ]
       }
     ],
     "traps": [
-      "A combination start-index restriction would miss valid permutations.",
-      "Restore both path and used/frequency state after a branch.",
-      "The tile problem counts partial nonempty sequences, not only full-length permutations."
+      "A prefix node is not necessarily a stored word.",
+      "Wildcard search can branch exponentially in pattern length before the finite trie bounds it.",
+      "Exactly one mismatch excludes an identical stored string."
     ],
     "dryRun": {
-      "input": "Letter tiles: \"AAB\"",
+      "input": "Insert cat and car. Search ca., then search cap and prefix ca.",
       "steps": [
-        "One-letter sequences are A and B.",
-        "Two-letter sequences are AA, AB, and BA.",
-        "Three-letter sequences are AAB, ABA, and BAA.",
-        "Equal A tiles do not create separate copies of the same sequence."
+        "Insert c→a→t and mark t terminal. Reuse c→a for car and mark r terminal.",
+        "For ca., follow c and a, then branch at the dot. The t branch ends at a terminal node.",
+        "For cap, no p child exists, so exact search fails.",
+        "For startsWith(ca), the path exists even though a is not terminal."
       ],
-      "answer": "8"
+      "answer": "search(ca.)=true; search(cap)=false; startsWith(ca)=true."
     },
-    "takeaway": "Use index identity only when it matters; frequency states naturally remove interchangeable-copy duplication.",
-    "recall": "Compare the duplicate-skip condition for subsets with the one for permutations.",
-    "javaTip": "An int[26] frequency array is a compact recursive state for a bounded uppercase alphabet; restore the exact entry before returning.",
+    "takeaway": "Share stored prefixes, then make each query constraint part of the search state.",
+    "recall": "Why is reaching the last character insufficient to prove a word exists?",
+    "javaTip": "For the LeetCode lowercase alphabet, Node[26] is simple. Use Node[3] for Watto, and report the actual node-memory cost before choosing a trie for large input.",
     "checklist": [
-      "Trace [1,1,2] and identify the three unique permutations.",
-      "Explain why the tile count includes shorter prefixes.",
-      "Check state restoration after the last branch at each depth."
+      "I can distinguish exact search from prefix search.",
+      "I can dry-run a dot without skipping a character.",
+      "I can enforce exactly one mismatch rather than at most one."
     ]
   },
   {
@@ -2396,7 +2400,7 @@
     "title": "Prune positive-sum branches safely",
     "subtitle": "Reusable candidates versus one-time candidates",
     "level": "Connect",
-    "minutes": 160,
+    "minutes": 240,
     "why": "A one-line change to the next index changes the legal search space; understanding that choice is more valuable than memorizing a template.",
     "objectives": [
       "Model remaining target explicitly.",
@@ -2488,7 +2492,7 @@
     "title": "Reject conflicts before going deeper",
     "subtitle": "Grid paths and incremental constraint sets",
     "level": "Stretch",
-    "minutes": 190,
+    "minutes": 240,
     "why": "Effective backtracking updates only the constraints affected by the new choice and rejects a conflict before exploring its descendants.",
     "objectives": [
       "Track cells used by the current path.",
@@ -2580,7 +2584,7 @@
     "title": "Prune symmetric assignments",
     "subtitle": "Equal-capacity buckets and subset-state thinking",
     "level": "Stretch",
-    "minutes": 190,
+    "minutes": 240,
     "why": "Many expensive branches differ only in interchangeable bucket labels; recognizing that symmetry can remove most redundant exploration.",
     "objectives": [
       "Reject impossible totals before assignment.",
@@ -2672,7 +2676,7 @@
     "title": "Recursion checkpoint: cache the right question",
     "subtitle": "Decision states, counting states, and the bridge to DP",
     "level": "Checkpoint",
-    "minutes": 215,
+    "minutes": 240,
     "why": "The transition into dynamic programming begins by identifying recursive calls with identical future possibilities and caching their answers.",
     "objectives": [
       "Define a complete memoization state.",
@@ -2756,7 +2760,11 @@
       "Solve both from their recursive definitions before designing tables.",
       "Test Target Sum with zeros and an unreachable target.",
       "Write state, base case, transition, and aggregation in four sentences."
-    ]
+    ],
+    "mock": {
+      "duration": 180,
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
+    }
   },
   {
     "day": 31,
@@ -2764,7 +2772,7 @@
     "title": "Turn recursion into a table",
     "subtitle": "Memoization, tabulation, and rolling states",
     "level": "Build",
-    "minutes": 155,
+    "minutes": 240,
     "why": "You already know recursion; now make repeated subproblems explicit and choose a safe evaluation order.",
     "objectives": [
       "Define a state in one sentence.",
@@ -2856,7 +2864,7 @@
     "title": "Choose each item once",
     "subtitle": "Two-resource knapsack and balanced weight partitions",
     "level": "Connect",
-    "minutes": 170,
+    "minutes": 240,
     "why": "A subset state must track every limited resource; the same include-or-skip choice also turns stone smashing into balanced group sums.",
     "objectives": [
       "Model two independent capacities.",
@@ -2948,7 +2956,7 @@
     "title": "Allow reuse without double-counting",
     "subtitle": "Unbounded knapsack and coin-change semantics",
     "level": "Connect",
-    "minutes": 165,
+    "minutes": 240,
     "why": "The same values produce different answers depending on whether you minimize coins, count combinations, or count ordered sequences.",
     "objectives": [
       "Derive minimum-cost and counting transitions separately.",
@@ -3040,7 +3048,7 @@
     "title": "Track the best subsequence ending here",
     "subtitle": "LIS, binary-search tails, and counting optimal choices",
     "level": "Stretch",
-    "minutes": 180,
+    "minutes": 240,
     "why": "Subsequence states depend on earlier compatible elements rather than one adjacent predecessor.",
     "objectives": [
       "Define an ending-at-index state.",
@@ -3132,7 +3140,7 @@
     "title": "Move through grids with blocked states",
     "subtitle": "Path costs, path counts, and row compression",
     "level": "Connect",
-    "minutes": 155,
+    "minutes": 240,
     "why": "Grid DP makes dependency order visible and gives you a controlled setting for unreachable states.",
     "objectives": [
       "Translate movement rules into dependencies.",
@@ -3223,7 +3231,7 @@
     "title": "Choose the state from the constraint",
     "subtitle": "Circular adjacency and value-based conflicts",
     "level": "Checkpoint",
-    "minutes": 185,
+    "minutes": 240,
     "why": "Today checks whether you can recognize an earlier recurrence after the input format or boundary changes.",
     "objectives": [
       "Reduce a circular constraint to linear cases.",
@@ -3314,7 +3322,7 @@
     "title": "Align two sequences",
     "subtitle": "LCS and counting matching subsequences",
     "level": "Build",
-    "minutes": 180,
+    "minutes": 240,
     "why": "Two-index states model progress through two sequences and lead directly to many string DP problems.",
     "objectives": [
       "Explain a state over two prefixes.",
@@ -3405,7 +3413,7 @@
     "title": "Model edits and wildcard consumption",
     "subtitle": "String transitions with different meanings",
     "level": "Stretch",
-    "minutes": 185,
+    "minutes": 240,
     "why": "Edit costs and pattern symbols change how many characters a transition consumes; writing that explicitly prevents memorized-but-wrong recurrences.",
     "objectives": [
       "Map each edit to a predecessor state.",
@@ -3497,7 +3505,7 @@
     "title": "Pay for the final partition",
     "subtitle": "Palindrome cost tables and exact-part counts",
     "level": "Stretch",
-    "minutes": 195,
+    "minutes": 240,
     "why": "Precomputing a segment property turns expensive repeated string work into constant-time transitions.",
     "objectives": [
       "Precompute palindrome information by interval length.",
@@ -3588,7 +3596,7 @@
     "title": "Add length constraints to segment DP",
     "subtitle": "Minimum segment length and bounded block choices",
     "level": "Stretch",
-    "minutes": 200,
+    "minutes": 240,
     "why": "Partition constraints often hide an optimization: a moving set of eligible split points can replace an inner scan.",
     "objectives": [
       "Model exactly K nonoverlapping segments.",
@@ -3680,7 +3688,7 @@
     "title": "Encode completed choices with a mask",
     "subtitle": "Assignment and capacity-packed work sessions",
     "level": "Stretch",
-    "minutes": 190,
+    "minutes": 240,
     "why": "When the number of items is small, a subset can be an exact state instead of a complicated collection of flags.",
     "objectives": [
       "Define each bit and estimate 2^N states before coding.",
@@ -3771,7 +3779,7 @@
     "title": "Choose what a subset state remembers",
     "subtitle": "Coverage masks and shortest-superstring endpoints",
     "level": "Checkpoint",
-    "minutes": 210,
+    "minutes": 240,
     "why": "A coverage problem and an ordering problem both use masks, but only ordering needs the previous endpoint to price the next choice.",
     "objectives": [
       "Separate coverage from one-to-one assignment.",
@@ -3855,7 +3863,11 @@
       "Trace a solution that connects one point more than once.",
       "Explain why missing-point completion is valid with nonnegative costs.",
       "Reconstruct a superstring and verify it contains every input."
-    ]
+    ],
+    "mock": {
+      "duration": 180,
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
+    }
   },
   {
     "day": 43,
@@ -3863,7 +3875,7 @@
     "title": "Give every traversal a purpose",
     "subtitle": "Level order, DFS paths, and recursive return values",
     "level": "Build",
-    "minutes": 160,
+    "minutes": 240,
     "why": "Tree work becomes easier when you separate information traveling down a path from information returning up from children.",
     "objectives": [
       "Choose BFS for levels and DFS for root-to-leaf paths.",
@@ -3954,7 +3966,7 @@
     "title": "Use the full BST invariant",
     "subtitle": "Ancestor bounds and ordered selection",
     "level": "Connect",
-    "minutes": 160,
+    "minutes": 240,
     "why": "A binary-search tree is constrained by all ancestors, which gives both a validation method and an ordered traversal.",
     "objectives": [
       "Validate a node against inherited bounds.",
@@ -4045,7 +4057,7 @@
     "title": "Find where two paths meet",
     "subtitle": "Lowest common ancestors in ordinary trees and BSTs",
     "level": "Connect",
-    "minutes": 165,
+    "minutes": 240,
     "why": "The same question has different efficient solutions depending on whether key ordering is available.",
     "objectives": [
       "Define the information returned by an LCA recursion.",
@@ -4136,7 +4148,7 @@
     "title": "Separate the returned branch from the global path",
     "subtitle": "Diameter and maximum path sum",
     "level": "Stretch",
-    "minutes": 185,
+    "minutes": 240,
     "why": "A path may join two child branches at one node, but only one branch can continue upward to the parent.",
     "objectives": [
       "Define a one-branch return value.",
@@ -4228,7 +4240,7 @@
     "title": "Let the parent see a small set of choices",
     "subtitle": "Independent-set DP and camera coverage states",
     "level": "Stretch",
-    "minutes": 195,
+    "minutes": 240,
     "why": "Tree DP summarizes a subtree by the decisions that matter at its boundary with the parent.",
     "objectives": [
       "Derive take/skip states for adjacency conflicts.",
@@ -4319,7 +4331,7 @@
     "title": "Combine a tree with a resource budget",
     "subtitle": "Distance frontiers and parent-dependent stock discounts",
     "level": "Checkpoint",
-    "minutes": 210,
+    "minutes": 240,
     "why": "A tree’s parent relation can be a movement edge or information that changes a child’s price; model the role required by each problem.",
     "objectives": [
       "Search distances using parent links.",
@@ -4411,7 +4423,7 @@
     "title": "Choose traversal from edge meaning",
     "subtitle": "Components and unweighted shortest paths",
     "level": "Build",
-    "minutes": 165,
+    "minutes": 240,
     "why": "Trees had one route between nodes; graphs can revisit vertices, so discovery and distance rules now matter.",
     "objectives": [
       "Mark vertices at discovery to prevent repeated work.",
@@ -4502,7 +4514,7 @@
     "title": "Order dependencies and eliminate cycles",
     "subtitle": "Kahn’s algorithm and reverse safe-state processing",
     "level": "Connect",
-    "minutes": 180,
+    "minutes": 240,
     "why": "Indegree and outdegree counts let you reason about which work can happen now and which states can eventually terminate.",
     "objectives": [
       "Derive a topological order with indegrees.",
@@ -4594,7 +4606,7 @@
     "title": "Merge components and measure their size",
     "subtitle": "Redundant edges and the best single island flip",
     "level": "Connect",
-    "minutes": 175,
+    "minutes": 240,
     "why": "DSU separates component identity from component size, allowing both cycle detection and reasoning about a hypothetical connection.",
     "objectives": [
       "Implement path compression and union by size.",
@@ -4685,7 +4697,7 @@
     "title": "Expand the cheapest frontier",
     "subtitle": "Dijkstra for additive and minimax costs",
     "level": "Stretch",
-    "minutes": 185,
+    "minutes": 240,
     "why": "Weighted edges require a priority queue, and some problems change how path costs combine while preserving a useful monotonic ordering.",
     "objectives": [
       "Use distance relaxation rather than a single visited flag.",
@@ -4777,7 +4789,7 @@
     "title": "Keep the resource limit in the path state",
     "subtitle": "Fee minimization under time limits and bounded flight counts",
     "level": "Stretch",
-    "minutes": 200,
+    "minutes": 240,
     "why": "The cheapest arrival can leave too little time or too many used edges for a valid completion, so one scalar distance per city is insufficient.",
     "objectives": [
       "Minimize fees while tracking elapsed time.",
@@ -4865,43 +4877,43 @@
   {
     "day": 54,
     "phase": "graphs",
-    "title": "Model the state graph before searching it",
-    "subtitle": "Alternating colors and obstacle budgets",
+    "title": "Connect graph states to memoized answers",
+    "subtitle": "Implicit DAG DP and graph search with remaining resources",
     "level": "Checkpoint",
-    "minutes": 200,
-    "why": "This checkpoint uses BFS on expanded states: the physical cell or vertex alone no longer determines legal next moves.",
+    "minutes": 240,
+    "why": "A recent SP-L1 account explicitly reports Longest Increasing Path on paper. Pair it with resource-limited shortest paths so you can explain why a node alone is sometimes enough state and sometimes not.",
     "objectives": [
-      "Derive a state from the next-move restriction.",
-      "Keep visitation separate for different resource states.",
-      "Choose BFS when every expanded-state transition still costs one."
+      "Recognize strict increases as a proof that the graph is acyclic.",
+      "Memoize the best path starting at a cell.",
+      "Keep obstacle budget in a shortest-path state."
     ],
     "lesson": [
       {
-        "title": "Last color changes the next edge",
-        "body": "For alternating paths, store the vertex and last edge color. The same vertex may need to be processed twice, once for each last-color possibility."
+        "title": "Strict increases create a DAG",
+        "body": "Direct an edge from a cell to a larger four-direction neighbor. A directed cycle would require increasing and then returning to the same value, which is impossible. Memoize the best path starting at each cell, or use a topological order."
       },
       {
-        "title": "Remaining eliminations change reachability",
-        "body": "In an obstacle grid, a state is row, column, and remaining budget. Arriving with more eliminations left can unlock a path unavailable to an earlier state."
+        "title": "The memoized question must remain the same",
+        "body": "For an increasing path, best(r,c) means the longest valid suffix starting here; the predecessor value is not part of the state because admissible outgoing edges depend only on this cell. In obstacle elimination, remaining budget affects future reachability, so (r,c) alone is insufficient."
       },
       {
-        "title": "Distance is still a BFS layer",
-        "body": "Although the state graph is larger, each move costs one edge. BFS remains correct; Dijkstra adds no value unless step costs differ."
+        "title": "Topological order can replace deep recursion",
+        "body": "Use indegrees and a queue to process an increasing-path DAG when recursion depth is unsafe. For unit-cost grid moves use BFS over (row,column,budget). For Directing Edges, topologically sort fixed directed edges before orienting undirected edges forward."
       }
     ],
     "problems": [
       {
+        "title": "Longest Increasing Path in a Matrix",
+        "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
         "platform": "LeetCode",
-        "title": "Shortest Path with Alternating Colors",
-        "brief": "For a directed graph with red and blue edges, find shortest distances from vertex 0 where consecutive edge colors alternate; either color may be first.",
-        "difficulty": "Medium",
-        "target": "O(V+E) time and O(V+E) space across two color states per vertex.",
+        "difficulty": "Hard",
+        "brief": "Return the longest strictly increasing four-direction path in a matrix.",
+        "target": "O(rows × cols) time and space; DFS memoization or topological DP",
         "hints": [
-          "Track a separate distance for each last color.",
-          "Initialize source states so either first color is allowed.",
-          "From a red-last state, traverse only blue edges, and vice versa."
-        ],
-        "url": "https://leetcode.com/problems/shortest-path-with-alternating-colors/"
+          "Strict increases prevent cycles, creating an implicit DAG.",
+          "Cache the best path beginning at each cell.",
+          "Take one plus the maximum answer over larger neighbors; each cell is solved once."
+        ]
       },
       {
         "platform": "LeetCode",
@@ -4931,26 +4943,27 @@
       }
     ],
     "traps": [
-      "The same vertex with different last colors is not the same state.",
-      "Grid path length here counts moves, unlike the cell-count convention on day 49.",
-      "A visited flag for location alone can reject a useful arrival with more remaining budget."
+      "Do not use a global visited flag to discard different path starts.",
+      "Only strictly greater neighbors create valid increasing-path edges.",
+      "A grid location with more remaining budget may be a different useful state."
     ],
     "dryRun": {
-      "input": "Vertices 0,1,2; red edges 0→1 and 1→2; blue edge 1→2",
+      "input": "matrix=[[9,9,4],[6,6,8],[2,1,1]]; move only to strictly larger four-direction neighbors",
       "steps": [
-        "Vertex 0 starts at distance 0 with either first color permitted.",
-        "Take red 0→1, reaching state (1,lastRed) at distance 1.",
-        "From that state the red 1→2 is forbidden, but the blue 1→2 is allowed."
+        "A path can begin at the 1 in row 2, column 1.",
+        "Move left to 2, then up to 6, then up to 9. No larger neighbor follows 9.",
+        "Cache the answer at each visited cell; subsequent requests reuse the same suffix answer.",
+        "The maximum cached path length across every start cell is 4."
       ],
-      "answer": "Shortest distances = [0,1,2]."
+      "answer": "Longest path: 1→2→6→9, length 4."
     },
-    "takeaway": "The smallest correct search state remembers exactly what determines the next legal move.",
-    "recall": "Compare coupon-state Dijkstra with color-state BFS and explain why their frontier structures differ.",
-    "javaTip": "Represent small states with an int record or compact int[]; keep color indices named constants to avoid swapped transitions.",
+    "takeaway": "First define the state graph; then choose DAG DP, BFS, or topological ordering from its edge meaning.",
+    "recall": "Why is the previous cell value unnecessary in the memoized state for Longest Increasing Path?",
+    "javaTip": "An increasing snake may recurse through every cell. Use topological DP for a huge grid to avoid StackOverflowError; use ArrayDeque for BFS.",
     "checklist": [
-      "Trace two arrivals at one cell with different obstacle budgets.",
-      "Test self-loops, parallel colored edges, and unreachable vertices.",
-      "Justify the number of states before allocating visited storage."
+      "I can prove strict increase prevents a directed cycle.",
+      "I can explain the O(rows × cols) memoization bound.",
+      "I can explain why obstacle budget must remain in a BFS state."
     ]
   },
   {
@@ -4959,7 +4972,7 @@
     "title": "First full assessment and error diagnosis",
     "subtitle": "Window counting, subset feasibility, and a timed mock",
     "level": "Checkpoint",
-    "minutes": 305,
+    "minutes": 240,
     "why": "You now have the main tools. This assessment measures recognition, implementation reliability, and time allocation, then turns failures into repair tasks.",
     "objectives": [
       "Select an approach from constraints without topic labels.",
@@ -5045,8 +5058,7 @@
     ],
     "mock": {
       "duration": 180,
-      "questions": 3,
-      "brief": "Use today’s three assigned problems as a 180-minute mock if they are unseen. Otherwise choose three unseen replacements at similar levels. Read all statements first, allocate your time, and save the last 15 minutes for edge cases and submission checks."
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
     }
   },
   {
@@ -5055,7 +5067,7 @@
     "title": "Repair subarray counting assumptions",
     "subtitle": "Positive threshold windows and repeated binary-prefix sums",
     "level": "Connect",
-    "minutes": 185,
+    "minutes": 240,
     "why": "Finding one shortest valid window and counting every exact-sum subarray require different accounting, especially when zeroes create repeated prefix sums.",
     "objectives": [
       "Prove the threshold window’s monotonicity.",
@@ -5147,7 +5159,7 @@
     "title": "Combine restrictions without losing the state",
     "subtitle": "Fixed windows, tie-breaking, and key-dependent movement",
     "level": "Stretch",
-    "minutes": 210,
+    "minutes": 240,
     "why": "These problems combine familiar components with one extra requirement that a generic template often misses.",
     "objectives": [
       "Enforce lexicographic tie-breaking deliberately.",
@@ -5239,7 +5251,7 @@
     "title": "Second assessment under realistic constraints",
     "subtitle": "LIS, weighted paths, and time-budget repair",
     "level": "Checkpoint",
-    "minutes": 305,
+    "minutes": 240,
     "why": "This mock tests whether your repairs survive time pressure and whether you can select an optimization based on input size.",
     "objectives": [
       "Choose O(n²) versus O(n log n) from bounds.",
@@ -5326,8 +5338,7 @@
     ],
     "mock": {
       "duration": 180,
-      "questions": 3,
-      "brief": "Use today’s three assigned problems as a 180-minute mock if they are unseen. Otherwise choose three unseen replacements at similar levels. Read all statements first, allocate your time, and save the last 15 minutes for edge cases and submission checks."
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
     }
   },
   {
@@ -5336,7 +5347,7 @@
     "title": "Repair boundary states and prove the fix",
     "subtitle": "All-negative paths, empty prefixes, and regression cases",
     "level": "Connect",
-    "minutes": 195,
+    "minutes": 240,
     "why": "Today focuses on defects that survive ordinary examples: invalid default values, unreset state, and incorrect empty-input meaning.",
     "objectives": [
       "Make nonempty-answer requirements explicit.",
@@ -5427,7 +5438,7 @@
     "title": "Final assessment and independent execution",
     "subtitle": "Partition states, graph states, and a durable review loop",
     "level": "Checkpoint",
-    "minutes": 320,
+    "minutes": 240,
     "why": "The final day checks whether you can derive, implement, test, and explain solutions without relying on a topic label or remembered editorial.",
     "objectives": [
       "State invariants and complexity before implementation.",
@@ -5513,8 +5524,7 @@
     ],
     "mock": {
       "duration": 180,
-      "questions": 3,
-      "brief": "Use today’s three assigned problems as a 180-minute mock if they are unseen. Otherwise choose three unseen replacements at similar levels. Read all statements first, allocate your time, and save the last 15 minutes for edge cases and submission checks."
+      "brief": "Use a 180-minute practice window. Read every statement first, choose the most tractable problem, and aim for fully tested solutions. This is a training target, not a hiring cutoff."
     }
   }
 ]

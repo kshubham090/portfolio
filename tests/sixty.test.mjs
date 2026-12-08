@@ -7,6 +7,7 @@ import vm from 'node:vm';
 const read = name => readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 const days = JSON.parse(read('src/sixty/curriculum.json'));
 const support = JSON.parse(read('src/sixty/support.json'));
+support.infosys = JSON.parse(read('src/sixty/infosys.json'));
 const resources = JSON.parse(read('src/sixty/resources.json'));
 
 test('60 days contain exactly 120 distinct LeetCode and 60 distinct Codeforces problems', () => {
@@ -54,7 +55,7 @@ test('builder reuses portfolio tokens/fonts and emits an unlisted, ungated, noin
 
 test('all public aliases carry noindex headers and rewrite before the SPA fallback', () => {
   const config=JSON.parse(read('vercel.json'));
-  for(const source of ['/sixty','/sixty/','/sixty.html']) {
+  for(const source of ['/sixty','/sixty/','/sixty.html','/sixty/(.*)']) {
     const rule=config.headers.find(r=>r.source===source);
     assert.ok(rule, source);
     assert.equal(rule.headers.find(h=>h.key==='X-Robots-Tag').value,'noindex, nofollow, noarchive, nosnippet');
@@ -125,7 +126,7 @@ function openGuide(storage=new Map(),hash='#day/1/reflect') {
     setTimeout:fn=>{const id=++nextTimer;timers.set(id,fn);return id;},
     clearTimeout:id=>timers.delete(id),setInterval(){},
   });
-  vm.runInContext(read('src/sixty/guide.js'),context);
+  vm.runInContext(read('src/sixty/guide.js')+'\n'+read('src/sixty/infosys.js'),context);
   return {storage,document,element,timers,get writes(){return writes;},
     state:()=>JSON.parse(vm.runInContext('JSON.stringify(state)',context)),
     dispatch:async(scope,type,ev={})=>{for(const fn of events[scope].get(type)||[])await fn(ev);},
@@ -198,4 +199,24 @@ test('first save preserves legacy notes and recovers from malformed stored JSON'
   const broken=new Map([['sixty-java-dsa-v2','{broken']]);
   const recovered=openGuide(broken);await recovered.check(0);
   assert.equal(storedState(broken).days[1].solved[0],true);
+});
+
+// Break caught: reassigned problems must not inherit learning checks from the old lesson.
+test('changed assignments retain matching solves and notes but reopen learning checks', () => {
+  const {normalize}=stateFunctions();
+  const urls=days[0].problems.map(p=>p.url);
+  const saved=normalize({version:2,days:{1:{problemUrls:[urls[0],urls[1],'https://leetcode.com/problems/two-sum/'],solved:[true,true,true],checks:[true,true,true],complete:true,notes:'Keep my explanation'}}});
+  assert.deepEqual(Array.from(saved.days[1].solved),[true,true,false]);
+  assert.deepEqual(Array.from(saved.days[1].checks),[false,false,false]);
+  assert.equal(saved.days[1].notes,'Keep my explanation');
+  assert.equal(saved.days[1].complete,false);
+});
+
+// Break caught: the new plan must be reachable through the real route dispatcher.
+test('SP-L3 route renders the target plan and daily guides expose their interview sprint', () => {
+  const guide=openGuide(new Map(),'#infosys');
+  assert.match(guide.element('main').innerHTML,/SP-L3/);
+  assert.match(guide.element('main').innerHTML,/360|Six hours|6 hours/);
+  const day=openGuide(new Map(),'#day/1/learn');
+  assert.match(day.element('main').innerHTML,/CS.*design sprint/);
 });

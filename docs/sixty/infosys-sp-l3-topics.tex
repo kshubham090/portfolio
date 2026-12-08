@@ -1,0 +1,62 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=14mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,multicol,enumitem,xcolor,hyperref}
+\definecolor{ink}{HTML}{202124}
+\definecolor{muted}{HTML}{565D65}
+\definecolor{accent}{HTML}{234C60}
+\hypersetup{colorlinks=true,urlcolor=accent,pdftitle={Infosys SP-L3: Learn First},pdfauthor={Shubham Kumar Gupta}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\columnsep}{7mm}
+\setlist[itemize]{leftmargin=12pt,itemsep=2pt,topsep=3pt}
+\newcommand{\topic}[2]{\vspace{5pt}{\large\bfseries\color{accent}#1}\par{\bfseries #2}\par}
+\begin{document}
+{\small\color{muted} JAVA \quad / \quad 6 HOURS A DAY \quad / \quad UPDATED 8 DECEMBER 2026}\\[5pt]
+{\LARGE\bfseries Infosys SP-L3: learn these first}\\[4pt]
+Target the deepest coding and architecture interview. Follow the order below; study SQL, core CS and design alongside DSA from day 1. Test date unfixed: repeat weak blocks before final mocks.
+\vspace{3pt}\hrule
+\begin{multicols}{2}
+\topic{01 \enspace Start today}{Java + arrays, hashing, prefix sums}
+Fast input; \texttt{long} arithmetic; safe comparators; HashMap frequency counts; prefix sum/XOR; two pointers; sliding windows; Kadane. Explain an invariant and test negatives, duplicates, empty cases and overflow. \textbf{Days 1--12.}
+
+\topic{02 \enspace Prove the choice}{Binary search + greedy}
+Lower/upper bounds; monotone feasibility; binary search on answers; interval merging/scheduling; exchange arguments; parity running maxima. Do not assume monotonicity without proof. \textbf{Days 13--18.}
+
+\topic{03 \enspace Build reusable tools}{Stacks, heaps, recursion + tries}
+Monotone stack/deque; linked-list operations; priority queues; backtracking and pruning; terminal markers and wildcard trie branching; memoization with minimal state. \textbf{Days 19--30.}
+
+\topic{04 \enspace Highest OA depth}{Dynamic programming}
+0/1 and unbounded knapsack; subsequence counting; LIS; grid DP; LCS/edit distance; partition/interval DP; bitmask DP; state compression. Write state, transition, base case, order and complexity before code. \textbf{Days 31--42.}
+
+\topic{05 \enspace Connected states}{Trees + graphs}
+Tree DP and rerooting; BFS with resource state; topological/DAG DP; DSU; Dijkstra; longest increasing matrix path. Add Euler tours, ancestor checks and LCA/binary lifting before online subtree queries. \textbf{Days 43--54.}
+
+\columnbreak
+
+\topic{06 \enspace Advanced extension}{Range queries + bitwise algebra}
+Introduce Fenwick, coordinate compression and segment trees on \textbf{day 24}. After DP/trees, add lazy affine \emph{assignment}, small-to-large DSU merging and GF(2) XOR linear basis. Subset XOR differs from pair XOR.
+
+\textbf{Paper anchors:} Part 1 Q1/Q13: range updates and rank counts; Q7: DSU; Q10: subset-XOR partition; Q14: rerooted intersections. Part 2 Samples 1--3: overwrites, resource DP and ancestor-color queries. Clarify damaged constraints and inconsistent examples.
+
+\topic{07 \enspace Every day}{SQL + Java / core CS}
+Joins, GROUP BY/HAVING, CTEs, window ranks and ties/NULLs; keys, normalization, indexes, ACID/isolation. OOP/SOLID, exceptions, JVM/GC; processes/threads, deadlocks, DNS/TCP/HTTP. Concurrency: synchronized, volatile, happens-before, atomics, bounded executors and interruption.
+
+\topic{08 \enspace Defend under follow-ups}{LLD, HLD + real projects}
+Build a thread-safe LRU cache/worker queue, Singleton/Factory and rate limiter. Design \textbf{Twitter feeds} and \textbf{Uber matching}: APIs, ER schema, QPS, caches, queues, fan-out, sharding, consistency, races and failure recovery. Defend TripTalkiez/Plaanzy or your agent projects using actual evidence.
+
+\vspace{5pt}
+{\bfseries\color{accent} Your 360-minute day}\par
+\textbf{240 DSA:} 45 learn + 90 LeetCode + 45 Codeforces + 30 recall + 30 changed-constraint/paper practice.\par
+\textbf{60 CS/SQL/Java + 60 design/projects.}\par
+Mocks on \textbf{18, 30, 42, 55, 58, 60}: 180 minutes unseen coding + 60 review; keep the two interview hours. Alternate 3- and 4-question sets. Use your actual invitation's format.
+\end{multicols}
+\vspace{1pt}\hrule\vspace{4pt}
+{\footnotesize\color{muted}
+\textbf{Evidence:} 112 Reddit threads reviewed (posts and available comments), including discussions and crossposts, plus four supplied papers and \href{https://www.infosys.com/careers/hackwithinfy/2026/sample-questions_hwi.pdf}{official 2026 samples}.
+L3 accounts: \href{https://www.reddit.com/r/developersIndia/comments/1p5a2a8/infosys_specialist_programmer_l3_interview_round/}{Twitter design};
+\href{https://www.reddit.com/r/infosys/comments/1qpdu5n/infosys_spe_role_upgarde_from_l1_to_l3_on_campus/}{Uber/SQL};
+\href{https://www.reddit.com/r/PlacementsPrep/comments/1uxan9x/infosys_oncampus_dse_sp_l1l2l3_how_do_you_prep/}{Java/scaling panels}.
+These are candidate accounts, not an official syllabus. A 3/3 score does not guarantee SP-L3 or a particular package. Full plan, source ledger and all 180 problems: \href{https://www.shubham.cv/sixty\#infosys}{shubham.cv/sixty}.}
+\end{document}

@@ -1,0 +1,828 @@
+{
+  "updatedAt": "2026-12-08",
+  "target": "SP-L3",
+  "hoursPerDay": 6,
+  "reviewedThreads": 112,
+  "priorities": [
+    {
+      "label": "Start today",
+      "title": "Java execution + arrays/hash/prefix/window",
+      "body": "Fast input, long arithmetic, sorting/comparators, HashMap counts, prefix sums/XOR, two pointers, variable windows, Kadane. Negative values invalidate many shrinking-sum arguments.",
+      "days": "01–12"
+    },
+    {
+      "label": "Then",
+      "title": "Binary search + greedy proofs",
+      "body": "Lower/upper bounds, monotone feasibility, search on answers, interval scheduling/merging and exchange arguments. Practice parity running-max variants.",
+      "days": "13–18"
+    },
+    {
+      "label": "Build tools",
+      "title": "Stacks/heaps + recursion/tries",
+      "body": "Monotone stack/deque, linked lists, heaps, trie terminal markers, wildcard branching, backtracking, pruning and minimal memo state.",
+      "days": "19–30"
+    },
+    {
+      "label": "Highest OA depth",
+      "title": "Dynamic programming",
+      "body": "0/1/unbounded knapsack, subsequence counting, LIS, grids, LCS/edit, partition, interval and bitmask DP; state compression and exact/at-most constraints.",
+      "days": "31–42"
+    },
+    {
+      "label": "Highest OA depth",
+      "title": "Trees + graphs",
+      "body": "Tree DP/rerooting, BFS including state, topological/DAG DP, DSU and Dijkstra. Add Euler tours and binary lifting before rerooted queries.",
+      "days": "43–54"
+    },
+    {
+      "label": "Advanced extension",
+      "title": "Range queries + bitwise algebra",
+      "body": "Day 24 introduces Fenwick/segment trees. Later learn lazy affine assignment, compressed rank counts, DSU small-to-large and XOR linear basis; tie them to the supplied papers.",
+      "days": "24, 37–54"
+    },
+    {
+      "label": "Every day",
+      "title": "SQL + Java/CS + LLD/HLD/projects",
+      "body": "SQL joins/CTEs/window ranks, ACID/indexes, OOP/SOLID, JVM/exceptions, OS/deadlocks, networks, synchronized/volatile/executors; thread-safe LRU, rate limiter, Twitter/Uber and real project defense.",
+      "days": "01–60"
+    }
+  ],
+  "blocks": [
+    {
+      "range": "01–06",
+      "title": "Java + arrays, hashing, prefix sums",
+      "dsa": "Compile fast input; use long safely; prove a window invariant.",
+      "interview": "Explain your main project, then draw its database and request path."
+    },
+    {
+      "range": "07–12",
+      "title": "Strings, windows + SQL joins",
+      "dsa": "Solve negative-value subarray variants and distinguish fixed versus variable windows.",
+      "interview": "Write joins, group queries and tied salary ranks from an empty editor."
+    },
+    {
+      "range": "13–18",
+      "title": "Binary search on answers + greedy",
+      "dsa": "Prove monotonicity; test an exchange argument; take mock 1.",
+      "interview": "Trace HTTPS; explain ACID, isolation, indexes and a slow query."
+    },
+    {
+      "range": "19–24",
+      "title": "Stacks, heaps + range-query introduction",
+      "dsa": "Implement Fenwick and a segment tree; use compressed ranks correctly.",
+      "interview": "Implement a thread-safe LRU cache and explain lock ordering."
+    },
+    {
+      "range": "25–30",
+      "title": "Recursion, tries + DP transition",
+      "dsa": "Memoize minimal state; implement trie wildcard search; take mock 2.",
+      "interview": "Implement SOLID/Factory/Singleton and a bounded worker queue."
+    },
+    {
+      "range": "31–36",
+      "title": "Knapsack, LIS, grid + state compression",
+      "dsa": "Separate counting from optimization; handle exact/at-most constraints.",
+      "interview": "Defend durable jobs, retries, idempotency and cancellation in your projects."
+    },
+    {
+      "range": "37–42",
+      "title": "String/partition/bitmask DP + XOR basis",
+      "dsa": "Write state/transition/order/complexity before code; take mock 3.",
+      "interview": "Design a rate limiter and URL shortener with failure cases."
+    },
+    {
+      "range": "43–48",
+      "title": "Tree DP, Euler tours, LCA + rerooting",
+      "dsa": "Derive subtree/complement cases; progress to online query variants.",
+      "interview": "Design Twitter feed from one service to millions of users."
+    },
+    {
+      "range": "49–54",
+      "title": "Graphs, DSU, Dijkstra + DAG DP",
+      "dsa": "Distinguish stateful BFS, weighted paths and strict-increase DAGs.",
+      "interview": "Design Uber trip matching, its ER diagram and concurrency controls."
+    },
+    {
+      "range": "55–60",
+      "title": "Mixed assessments + interview rehearsal",
+      "dsa": "Mocks on 55, 58, 60; repair weakest pattern and verify all submissions.",
+      "interview": "Rehearse two technical panels: SQL, Java/CS, LLD/HLD and project follow-ups."
+    }
+  ],
+  "sprints": [
+    {
+      "day": 1,
+      "cs": "Compile a fast-input Java main; explain int/long limits and comparator overflow.",
+      "design": "Give a truthful two-minute TripTalkiez/Plaanzy explanation; draw one request path."
+    },
+    {
+      "day": 2,
+      "cs": "Explain HashMap lookup, collisions and equals/hashCode; test a mutable-key failure.",
+      "design": "List project endpoints and inputs; explain validation and error responses."
+    },
+    {
+      "day": 3,
+      "cs": "Compare ArrayList, HashSet, TreeMap and their complexity guarantees.",
+      "design": "Draw PostgreSQL tables, primary/foreign keys and one rental transaction."
+    },
+    {
+      "day": 4,
+      "cs": "Explain interfaces, abstraction and composition with executable Java examples.",
+      "design": "Compare two stack/database choices in your project with actual reasons."
+    },
+    {
+      "day": 5,
+      "cs": "Trace stack frames and heap references; distinguish pass-by-value from aliasing.",
+      "design": "Explain one bug with observation, diagnosis, fix and verification evidence."
+    },
+    {
+      "day": 6,
+      "cs": "Closed-book Java/OOP quiz; implement a small immutable value object.",
+      "design": "Record a ten-minute project defense; identify unsupported resume claims."
+    },
+    {
+      "day": 7,
+      "cs": "Write INNER/LEFT joins including missing rows and NULL behavior.",
+      "design": "Model users, vehicles and bookings; explain ownership and constraints."
+    },
+    {
+      "day": 8,
+      "cs": "Write GROUP BY/HAVING queries; distinguish count(*) from count(column).",
+      "design": "Trace booking creation and its validation/database failure paths."
+    },
+    {
+      "day": 9,
+      "cs": "Write second-distinct-highest salary with DENSE_RANK and a subquery.",
+      "design": "Explain one real API contract: status codes, pagination and idempotency."
+    },
+    {
+      "day": 10,
+      "cs": "Write top three salary levels per department, including ties.",
+      "design": "Design notification interfaces; add email without changing the caller."
+    },
+    {
+      "day": 11,
+      "cs": "Use self joins for employee/manager; write a CTE and explain its result.",
+      "design": "Draw an ER diagram from memory and check cardinality/foreign keys."
+    },
+    {
+      "day": 12,
+      "cs": "Solve three unseen SQL queries in 45 minutes; explain ties and NULLs.",
+      "design": "Rehearse architecture questions for Contextual LLM Gateway or Agent Eval Harness."
+    },
+    {
+      "day": 13,
+      "cs": "Explain ACID using a booking example and an interleaved pair of transactions.",
+      "design": "Prevent overselling with a conditional write/transaction and retry policy."
+    },
+    {
+      "day": 14,
+      "cs": "Compare isolation levels; show lost update and write skew with examples.",
+      "design": "Choose indexes for two actual queries; explain write and storage costs."
+    },
+    {
+      "day": 15,
+      "cs": "Explain normalization through 3NF; distinguish candidate and foreign keys.",
+      "design": "Use EXPLAIN on a representative query; document its access path."
+    },
+    {
+      "day": 16,
+      "cs": "Trace DNS, TCP, TLS and an HTTPS request; distinguish TCP from UDP.",
+      "design": "Specify timeout budgets and retries for an external API request."
+    },
+    {
+      "day": 17,
+      "cs": "Explain GET/POST/PUT/PATCH/DELETE and when a retry is safe.",
+      "design": "Design authentication/authorization boundaries for an existing endpoint."
+    },
+    {
+      "day": 18,
+      "cs": "Take mock 1; then spend this hour on SQL and network recall.",
+      "design": "Review failed mock cases and explain two project tradeoffs aloud."
+    },
+    {
+      "day": 19,
+      "cs": "Compare processes and threads; describe context switches and scheduling.",
+      "design": "Implement an LRU cache with HashMap and doubly linked list."
+    },
+    {
+      "day": 20,
+      "cs": "Explain all four deadlock conditions using two locks and two threads.",
+      "design": "Make the LRU thread-safe; state the linearization point and lock scope."
+    },
+    {
+      "day": 21,
+      "cs": "Show a lost increment; distinguish atomicity, visibility and ordering.",
+      "design": "Define a bounded producer-consumer queue and behavior when it is full."
+    },
+    {
+      "day": 22,
+      "cs": "Explain synchronized, volatile and happens-before; volatile++ is not atomic.",
+      "design": "Implement clean ExecutorService shutdown and interruption handling."
+    },
+    {
+      "day": 23,
+      "cs": "Compare AtomicInteger, locks and concurrent collections with examples.",
+      "design": "Test cancellation, worker failure and retry without duplicate side effects."
+    },
+    {
+      "day": 24,
+      "cs": "Explain Arrays.binarySearch insertion points, integer overflow and shared-array visibility in Java.",
+      "design": "Trace concurrent cache eviction; defend correctness before throughput."
+    },
+    {
+      "day": 25,
+      "cs": "Explain virtual memory, paging and stack versus heap.",
+      "design": "Design Factory-based payment/notification implementations and error handling."
+    },
+    {
+      "day": 26,
+      "cs": "Explain GC reachability and retained references in a long-lived map.",
+      "design": "Implement thread-safe Singleton; compare enum and holder approaches."
+    },
+    {
+      "day": 27,
+      "cs": "Explain checked/unchecked exceptions and try-with-resources.",
+      "design": "Implement a small SOLID design; point out one over-abstraction risk."
+    },
+    {
+      "day": 28,
+      "cs": "Trace finally behavior; demonstrate generics and collection type safety.",
+      "design": "Implement a bounded worker pipeline with backpressure and shutdown."
+    },
+    {
+      "day": 29,
+      "cs": "Explain safe publication and the double-checked-locking volatile requirement.",
+      "design": "Draw lock order and prove workers cannot deadlock in your design."
+    },
+    {
+      "day": 30,
+      "cs": "Take mock 2; follow with a 20-question Java/OS oral drill.",
+      "design": "Rehearse a live code change and its edge cases while speaking."
+    },
+    {
+      "day": 31,
+      "cs": "Write SQL window queries and explain ROW_NUMBER versus RANK/DENSE_RANK.",
+      "design": "Defend PostgreSQL durable jobs: claims, leases, retries and failed workers."
+    },
+    {
+      "day": 32,
+      "cs": "Explain transaction locks and index effects under concurrent writes.",
+      "design": "Design idempotency keys and explain request replay after a timeout."
+    },
+    {
+      "day": 33,
+      "cs": "Explain memory leaks versus high allocation/GC; choose evidence to measure.",
+      "design": "Define a truthful performance benchmark, workload and measurement limits."
+    },
+    {
+      "day": 34,
+      "cs": "Explain HTTP keep-alive, connection pools and cache invalidation.",
+      "design": "Walk through Redis failure and recovery without losing durable state."
+    },
+    {
+      "day": 35,
+      "cs": "Explain CPU-bound versus IO-bound worker sizing and queue saturation.",
+      "design": "Draw Agent Eval Harness flow; discuss evaluation failure and replay evidence."
+    },
+    {
+      "day": 36,
+      "cs": "Closed-book SQL/Java/OS drill; fix three weak explanations.",
+      "design": "Defend LLM Gateway context boundaries, model failures and cost/latency tradeoffs."
+    },
+    {
+      "day": 37,
+      "cs": "Explain REST, API gateway and load balancer responsibilities.",
+      "design": "Design a token-bucket rate limiter for one instance."
+    },
+    {
+      "day": 38,
+      "cs": "Explain cache-aside, TTL and invalidation with a stale-read example.",
+      "design": "Extend the rate limiter across instances; reason about atomic refill/decrement."
+    },
+    {
+      "day": 39,
+      "cs": "Compare SQL/NoSQL with workload, consistency and query requirements.",
+      "design": "Design URL-shortener IDs, uniqueness, storage, expiry and redirect APIs."
+    },
+    {
+      "day": 40,
+      "cs": "Explain at-least-once delivery, deduplication and idempotent consumers.",
+      "design": "Handle URL-shortener cache miss, hot key, retry and storage failure."
+    },
+    {
+      "day": 41,
+      "cs": "Explain replication, partitioning and sharding; discuss an unavailable replica.",
+      "design": "Estimate storage and QPS from explicit assumptions; identify one bottleneck."
+    },
+    {
+      "day": 42,
+      "cs": "Closed-book SQL/Java/network drill: window ranks, exceptions, load balancer versus API gateway.",
+      "design": "Deliver a 45-minute rate-limiter/shortener design with two failure follow-ups."
+    },
+    {
+      "day": 43,
+      "cs": "Explain TCP failure/timeouts and eventual versus strong consistency.",
+      "design": "Design Twitter requirements, APIs and user/follow/tweet schemas."
+    },
+    {
+      "day": 44,
+      "cs": "Write SQL for follows/feed access and discuss indexes.",
+      "design": "Compare fan-out-on-write with fan-out-on-read and celebrity users."
+    },
+    {
+      "day": 45,
+      "cs": "Explain durable queue retry, ordering and poison-message handling.",
+      "design": "Scale feed generation from 10 to 1M users with explicit QPS estimates."
+    },
+    {
+      "day": 46,
+      "cs": "Explain cache stampede prevention and bounded resource use.",
+      "design": "Handle tweet deletion, stale caches and duplicate fan-out jobs."
+    },
+    {
+      "day": 47,
+      "cs": "Explain lock contention and a concurrency race in feed state.",
+      "design": "Choose partition keys and discuss hot shards and replication failure."
+    },
+    {
+      "day": 48,
+      "cs": "Write three SQL queries and explain two Java concurrency snippets.",
+      "design": "Rehearse Twitter HLD and its data model without notes; record weak points."
+    },
+    {
+      "day": 49,
+      "cs": "Explain database transactions and compare pessimistic/optimistic locking.",
+      "design": "Define Uber rider/driver/trip APIs and draw an ER diagram."
+    },
+    {
+      "day": 50,
+      "cs": "Explain indexes for location search; distinguish distance from road travel time.",
+      "design": "Choose a nearby-driver lookup, update frequency and matching constraints."
+    },
+    {
+      "day": 51,
+      "cs": "Explain event ordering, duplicates and idempotent consumers.",
+      "design": "Prevent two riders claiming one driver; model trip state transitions."
+    },
+    {
+      "day": 52,
+      "cs": "Explain heartbeats, leases, timeouts and recovery after worker failure.",
+      "design": "Handle driver disconnect, cancelled trips and payment retry."
+    },
+    {
+      "day": 53,
+      "cs": "Explain sharding/replication/load balancing using a location workload.",
+      "design": "Estimate Uber QPS and hot regions; defend one scaling tradeoff."
+    },
+    {
+      "day": 54,
+      "cs": "Explain an HTTPS request, deadlock prevention and isolation using one concrete example each.",
+      "design": "Rehearse Uber HLD, then defend one actual project architecture deeply."
+    },
+    {
+      "day": 55,
+      "cs": "Take mock 4; use this hour to explain every failed submission.",
+      "design": "Rehearse a 60-minute panel: live DSA, SQL and resume follow-ups."
+    },
+    {
+      "day": 56,
+      "cs": "Revisit your two weakest CS subjects using causal examples.",
+      "design": "Rebuild thread-safe LRU/worker queue from memory and discuss failure."
+    },
+    {
+      "day": 57,
+      "cs": "Solve three SQL queries; trace exceptions and one deadlock snippet.",
+      "design": "Defend a real project: API, schema, concurrency, failure, test and measurement."
+    },
+    {
+      "day": 58,
+      "cs": "Take mock 5; compare wrong answers, TLE, overflow and incomplete logic.",
+      "design": "Rehearse a 60-minute Twitter/Uber design with modified requirements."
+    },
+    {
+      "day": 59,
+      "cs": "Final Java/SQL/OS/network recall; check allowed language and invitation rules.",
+      "design": "Prepare introduction, teamwork example, architecture diagrams and documents."
+    },
+    {
+      "day": 60,
+      "cs": "Take mock 6; explain three optimal solutions without editorial help.",
+      "design": "Assess readiness evidence; repeat weak blocks if the test date is still unfixed."
+    }
+  ],
+  "papers": [
+    {
+      "paper": "Part 1",
+      "reference": "Q1 · pp 2–4",
+      "title": "Range overwrite + online sums",
+      "pattern": "Lazy segment tree: assign affine function of index; query current A[l] before the update.",
+      "days": "24, 43–48",
+      "caution": "Point-update Fenwick alone cannot handle these overwrites."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q2 · pp 5–7",
+      "title": "At-most-k distinct maximum subarray",
+      "pattern": "Frequency window + prefix-min structure for negative-valued arrays.",
+      "days": "04, 07–12, 20",
+      "caution": "Do not equate the entire valid window with its maximum-sum subarray."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q3 · pp 7–8",
+      "title": "Bounded oil inventory",
+      "pattern": "Simulate clamped +/-1 state, then derive how disturbances depend on the initial state.",
+      "days": "13–18",
+      "caution": "Prove a faster search/summary method; no unproved monotonicity assumption."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q4 · p 9",
+      "title": "Reduce N to 1",
+      "pattern": "Recurrence with division/remainder reasoning for large N.",
+      "days": "27–36",
+      "caution": "Rounding/divisibility is ambiguous: sample N=5 conflicts with a floor-halving interpretation."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q5 · p 10",
+      "title": "Infection grid",
+      "pattern": "Multi-source BFS with blocked cells and shortest arrival times.",
+      "days": "49–50",
+      "caution": "One explanation has inconsistent timing; trust a manually traced graph."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q6 · pp 11–13",
+      "title": "Partition MEX sum",
+      "pattern": "Frequency/MEX bookkeeping and a partition proof or DP.",
+      "days": "29, 31–42",
+      "caution": "Zero appears in examples although printed values start at 1."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q7 · pp 13–15",
+      "title": "Dynamic component label ranges",
+      "pattern": "DSU plus small-to-large label sets and adjacent-interval bookkeeping.",
+      "days": "51, 55–57",
+      "caution": "Component size alone does not give the number of covered label intervals."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q8 · p 16",
+      "title": "Circular jump distance",
+      "pattern": "BFS on two implicit outgoing edges per node.",
+      "days": "49–50",
+      "caution": "Normalize modulo indices in Java; stop repeated visits."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q9 · pp 17–18",
+      "title": "Chain probability",
+      "pattern": "Run/count-state DP, counting and modular inverses.",
+      "days": "31–42",
+      "caution": "Define the event and denominator before taking a modular inverse."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q10 · pp 18–19",
+      "title": "Partition subset-XOR beauty",
+      "pattern": "GF(2) XOR linear basis plus partition DP.",
+      "days": "39–42",
+      "caution": "Maximum subset XOR differs from maximum pair XOR."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q11 · pp 19–21",
+      "title": "Permutation path threshold",
+      "pattern": "Binary search on k; value-ordered DAG DP and range maximum queries.",
+      "days": "13–18, 24, 54",
+      "caution": "Strictly increasing values provide an acyclic order."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q12 · pp 21–23",
+      "title": "Next divisible soldier + bonus",
+      "pattern": "Divisibility/sieve index bookkeeping and range maximum queries.",
+      "days": "06, 24, 53–54",
+      "caution": "A generic next-greater stack does not encode divisibility."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q13 · p 24",
+      "title": "Prefix/suffix frequency pairs",
+      "pattern": "Transform the inequality, compress scores and count ordered pairs with Fenwick.",
+      "days": "03–06, 24",
+      "caution": "Preserve i<j; distinguish strict versus non-strict rank queries."
+    },
+    {
+      "paper": "Part 1",
+      "reference": "Q14 · pp 25–26",
+      "title": "Online rerooted subtree intersection",
+      "pattern": "Euler intervals, ancestor checks, binary lifting/LCA and subtree/complement cases.",
+      "days": "43–48",
+      "caution": "A U/V typo needs clarification; online decoding prevents ordinary offline sorting."
+    },
+    {
+      "paper": "Part 2",
+      "reference": "Sample 1 · pp 1–2",
+      "title": "Arithmetic-progression overwrites",
+      "pattern": "Lazy affine assignment; alternatively reverse updates with successor DSU for a final-sum-only query.",
+      "days": "24, 51",
+      "caution": "Assignments overwrite earlier updates; a plain additive difference array is insufficient."
+    },
+    {
+      "paper": "Part 2",
+      "reference": "Sample 2 · pp 3–4",
+      "title": "Resource/reward decisions",
+      "pattern": "Compressed DP on operation index and counts of two decision types.",
+      "days": "31–42",
+      "caution": "Maximize the actual reward before modulo; verify damaged exponent constraints."
+    },
+    {
+      "paper": "Part 2",
+      "reference": "Sample 3 · pp 5–6",
+      "title": "Distinct colors on comparable ancestors",
+      "pattern": "Ancestor-chain tree reasoning, last-color occurrences and range aggregates; derive the exact state before coding.",
+      "days": "43–48",
+      "caution": "Printed constraints are copied from the prior problem; do not assume them valid."
+    }
+  ],
+  "evidence": [
+    {
+      "id": "1um7c5b",
+      "title": "How are Infosys Specialist Programmer L1, L2 and L3 ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1um7c5b/how_are_infosys_specialist_programmer_l1_l2_and/",
+      "postedAt": "2026-07-03T07:09:03.649Z",
+      "access": "Post and available comments read",
+      "category": "Drive format discussion",
+      "summary": "Posted campus drive information describes three questions in 180 minutes and pay levels; candidate-provided JD, not independently verified by Infosys.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x9tcyr",
+      "title": "Cleared Infosys Off-Campus Drive for Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x9tcyr/cleared_infosys_offcampus_drive_for_specialist/",
+      "postedAt": "2026-10-19T10:34:35.441Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "3/3 online followed by 4-question offline round; greedy/prefix, high-dimensional DP, geometry and graph DP. Interview LIP matrix, concurrency, thread-safe Singleton and SQL; confirmed L1 in OP account.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1p5a2a8",
+      "title": "Infosys Specialist Programmer L3 – Interview Round ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1p5a2a8/infosys_specialist_programmer_l3_interview_round/",
+      "postedAt": "2025-11-24T06:43:29.111Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "Graph OA; live sliding window/linked list; Design Twitter scaling; OOP, DBMS and networks. Offer outcome not stated.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1watq1v",
+      "title": "Specialist Programmer / DSE : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1watq1v/infosys_oncampus_drive_experience_specialist/",
+      "postedAt": "2026-09-08T16:45:02.413Z",
+      "access": "Post and available comments read",
+      "category": "Shared coding account",
+      "summary": "Four questions in 180 minutes including DP/XOR; later live coding. Reported scores are anecdotes, not cutoffs.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1wpxs32",
+      "title": "Finally got Specialist Programmer – L1 at Infosys ❤️",
+      "url": "https://www.reddit.com/r/infosys/comments/1wpxs32/finally_got_specialist_programmer_l1_at_infosys/",
+      "postedAt": "2026-09-25T14:27:08.177Z",
+      "access": "Post and available comments read",
+      "category": "L1 selection account",
+      "summary": "One full plus partial OA answers; live array task, maximum tree depth, SQL joins, REST/JWT/projects. Self-reported L1 selection.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qrykz8",
+      "title": "Infosys Specialist Programmer (L2) Interview Experience + ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qrykz8/infosys_specialist_programmer_l2_interview/",
+      "postedAt": "2026-01-31T10:08:03.340Z",
+      "access": "Post and available comments read",
+      "category": "L2 interview account",
+      "summary": "Subsequence-sum-K coding, second-largest-salary SQL and backend/AI project discussion. Result pending.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1y1r2wx",
+      "title": "Infosys SP/DSE Interview Experience (20 November, KIET ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y1r2wx/infosys_spdse_interview_experience_20_november/",
+      "postedAt": "2026-11-21T07:24:56.000Z",
+      "access": "Post and available comments read",
+      "category": "Shared SP/DSE interview account",
+      "summary": "Four-question OA; interval arrows/DP; live greedy sequence, paper BST/stack/window questions and SQL salary windows. Result pending.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1x2f73z",
+      "title": "Finally placed at Infosys as a Digital Specialist Engineer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x2f73z/finally_placed_at_infosys_as_a_digital_specialist/",
+      "postedAt": "2026-10-10T13:22:20.862Z",
+      "access": "Post and available comments read",
+      "category": "DSE selection account",
+      "summary": "Self-reported DSE selection after two full answers in assessment and live array/tree coding. Useful counterexample to fixed solve-count tiers.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1qpdu5n",
+      "title": "Infosys SPE role Upgarde from L1 to L3 on campus.. after ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qpdu5n/infosys_spe_role_upgarde_from_l1_to_l3_on_campus/",
+      "postedAt": "2026-01-28T15:06:55.844Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "OP reports L1-to-L3 interview upgrade; OP comment describes SQL, modified DSA, Uber architecture/ER diagram and resume depth. No confirmed L3 offer.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1ra34kd",
+      "title": "Infosys Specialist Programmer (L3) Interview Experience",
+      "url": "https://www.reddit.com/r/infosys/comments/1ra34kd/infosys_specialist_programmer_l3_interview/",
+      "postedAt": "2026-02-20T18:21:41.039Z",
+      "access": "Post and available comments read",
+      "category": "L3 interview account",
+      "summary": "Paper/live DSA, SQL follow-ups, API/project architecture, SOLID, partitioning/sharding and rate limiting. Outcome pending; another commenter reports an L2 offer.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1pnsk8s",
+      "title": "Selected as Infosys Specialist Programmer (L2) – 16 CTC",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pnsk8s/selected_as_infosys_specialist_programmer_l2_16/",
+      "postedAt": "2025-12-16T04:13:08.098Z",
+      "access": "Post and available comments read",
+      "category": "L2 selection account",
+      "summary": "Self-reported L2 selection at 16 CTC. OP comment describes easy plus complex OA and HLD/core CS/DSA.",
+      "crosspostOf": null
+    },
+    {
+      "id": "1uxan9x",
+      "title": "Infosys On-Campus (DSE , SP L1/L2/L3): How do you prep ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1uxan9x/infosys_oncampus_dse_sp_l1l2l3_how_do_you_prep/",
+      "postedAt": "2026-07-15T16:20:27.155Z",
+      "access": "Post and available comments read",
+      "category": "L3 account in comments",
+      "summary": "Commenter describes two L3 panels: median of sorted arrays, DENSE_RANK, stacks, Java exceptions, SOLID, load balancer/API gateway and projects; ultimately L1. OP is a preparation question.",
+      "crosspostOf": null
+    }
+  ],
+  "roles": [
+    {
+      "role": "DSE",
+      "pay": "₹6.25 LPA + ₹75k bonus*",
+      "focus": "Clean Java coding, arrays/greedy/DP foundations, SQL/OOP and full-stack project explanations.",
+      "evidence": "DSE selection reports include live arrays/trees and core CS; assessment score alone did not determine the tier."
+    },
+    {
+      "role": "SP-L1",
+      "pay": "₹10 LPA + ₹1L bonus*",
+      "focus": "Optimal DSA, deeper DP, live/paper coding, SQL, Java/OS/networks and detailed project ownership.",
+      "evidence": "Several firsthand L1 accounts include SQL, concurrency and LLD. One confirmed L1 account solved 3/3 online."
+    },
+    {
+      "role": "SP-L2",
+      "pay": "₹16 LPA*",
+      "focus": "Hard DP/graphs, state modeling, HLD/LLD, scalable backend decisions and strong CS/project defense.",
+      "evidence": "L2 selection accounts mention hard DP, system design and core concepts; exact questions vary."
+    },
+    {
+      "role": "SP-L3",
+      "pay": "₹21 LPA*",
+      "focus": "Aim for complete optimal submissions, defend modified DSA, SQL follow-ups, concurrency, Twitter/Uber HLD and architecture tradeoffs.",
+      "evidence": "L3 interview accounts emphasize design and resume depth. Some L3 interviewees report L1/L2 outcomes; a 3/3 score is not a guarantee."
+    }
+  ],
+  "officialSamples": [
+    {
+      "reference": "2026 · p 2",
+      "title": "Food Stamps",
+      "note": "Diminishing arithmetic-progression rewards with M up to 10^9: learn greedy marginal rewards and threshold binary search, not one heap pop per meal."
+    },
+    {
+      "reference": "2026 · p 3",
+      "title": "MSS with Swaps",
+      "note": "Maximum subarray plus a swap budget: k=0 is Kadane. Derive the generalized state from the constraints. The note equating exactly k swaps with at most k needs care if distinct indices are required and leftover swap parity cannot be padded."
+    },
+    {
+      "reference": "2026 · pp 4–6",
+      "title": "Lock & Parity",
+      "note": "All costs are positive and every valid set needs an even assignment. The cheapest permitted even edge alone is optimal; sorting each parity group finds the minimum positive unequal gap."
+    },
+    {
+      "reference": "2026 · pp 6–7",
+      "title": "Layer-Split Path",
+      "note": "Same-layer edges can create cycles. As printed, arbitrary simple longest paths within one layer make the general problem intractable at 10^5 nodes. Clarify missing graph restrictions before assuming DAG DP."
+    }
+  ],
+  "changes": [
+    {
+      "day": 24,
+      "from": "LRU Cache",
+      "to": "Range Sum Query - Mutable",
+      "url": "https://leetcode.com/problems/range-sum-query-mutable/"
+    },
+    {
+      "day": 24,
+      "from": "Reorganize String",
+      "to": "Count of Smaller Numbers After Self",
+      "url": "https://leetcode.com/problems/count-of-smaller-numbers-after-self/"
+    },
+    {
+      "day": 24,
+      "from": "Registration System",
+      "to": "Xenia and Bit Operations",
+      "url": "https://codeforces.com/problemset/problem/339/D"
+    },
+    {
+      "day": 26,
+      "from": "Permutations II",
+      "to": "Implement Trie (Prefix Tree)",
+      "url": "https://leetcode.com/problems/implement-trie-prefix-tree/"
+    },
+    {
+      "day": 26,
+      "from": "Letter Tile Possibilities",
+      "to": "Design Add and Search Words Data Structure",
+      "url": "https://leetcode.com/problems/design-add-and-search-words-data-structure/"
+    },
+    {
+      "day": 26,
+      "from": "Permutations",
+      "to": "Watto and Mechanism",
+      "url": "https://codeforces.com/problemset/problem/514/C"
+    },
+    {
+      "day": 54,
+      "from": "Shortest Path with Alternating Colors",
+      "to": "Longest Increasing Path in a Matrix",
+      "url": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/"
+    }
+  ],
+  "transfers": [
+    {
+      "day": 12,
+      "title": "Negative-valued maximum windows",
+      "body": "For Part 1 Q2, keep frequencies to find the smallest valid left bound for each right endpoint. Use prefix sums and a deque of minimum eligible prefixes to maximize P[right+1]-P[start]. Trace [-1,1,3,2,-1] with k=3; the whole window is not always best."
+    },
+    {
+      "day": 18,
+      "title": "Marginal rewards and threshold search",
+      "body": "Try official Food Stamps. Every food contributes a decreasing arithmetic progression of marginal rewards. Derive how many positive rewards exceed a threshold, then binary-search that threshold and sum progressions with long arithmetic; avoid M heap operations when M can be 10^9."
+    },
+    {
+      "day": 37,
+      "title": "Insert into an XOR linear basis",
+      "body": "Store one vector per highest set bit. Reduce a new value with occupied pivots; if a pivot is missing, store the reduced value there. Reduce [3,5,6]: the third value is dependent because 3 XOR 5 = 6. Explain why at most the bit width many independent vectors remain."
+    },
+    {
+      "day": 38,
+      "title": "Subset XOR versus pair XOR",
+      "body": "For maximum subset XOR, scan basis pivots high to low and take a XOR pivot when it improves the answer. The subset may contain many values, so a maximum-pair trie solves a different question. Before Part 1 Q10, derive the partition state and bound the segment-basis work; do not assume a quadratic scan fits."
+    },
+    {
+      "day": 43,
+      "title": "Make subtrees into Euler intervals",
+      "body": "Record tin[v] when entering a node and tout[v] after its descendants. A subtree occupies a contiguous interval; u is an ancestor of v when tin[u] <= tin[v] and tout[v] <= tout[u]. Trace a five-node tree and compute subtree sizes. Use iterative DFS if the height threatens the Java stack."
+    },
+    {
+      "day": 44,
+      "title": "Binary lifting for ancestors and LCA",
+      "body": "Build up[k][v] from up[k-1][up[k-1][v]], using the root as its own ancestor. Jump by bits to equalize depths, then move both nodes from the highest bit downward. Explain O(n log n) preprocessing and O(log n) per query."
+    },
+    {
+      "day": 45,
+      "title": "Reroot one subtree query",
+      "body": "For query node v under root r: v=r means all nodes; if v is not an ancestor of r in the original root, use the original subtree(v); otherwise use the complement of subtree(c), where c is the child of v on the path to r. Find c by lifting r. Trace all three cases before Part 1 Q14."
+    },
+    {
+      "day": 46,
+      "title": "Intersect subtrees and complements",
+      "body": "Euler subtrees are nested or disjoint. Reduce each rerooted set to a subtree, its complement, or the whole tree. For two complements use |U\\(A union B)| = n-|A|-|B|+|A intersection B|. Derive the other cases and preserve the paper’s last-answer decoding order; clarify its U/V typo."
+    },
+    {
+      "day": 47,
+      "title": "Lazy affine assignment",
+      "body": "For Part 1 Q1 or Part 2 Sample 1, write the assigned value as a*i+b. A segment sum is a*sum(indices)+b*length. A newer assignment replaces an older lazy tag. Store a separate hasAssignment flag so assigning zero is valid; in Q1 read the current A[l] before overwriting. Use long and prove intermediate bounds. These two tasks return sums modulo 1,000,000,007. Because updates and sums are linear, maintain values and tags modulo that number, normalize negative coefficients, and reduce factors before long multiplication."
+    },
+    {
+      "day": 48,
+      "title": "Ancestor colors: establish the exact problem",
+      "body": "In Part 2 Sample 3, pairwise ancestor-comparable chosen nodes lie on one ancestor chain. Selection can have gaps, so this differs from requiring a contiguous path with no repeated colors. Explore last-color occurrences and subtree range aggregates; validate the copied/incorrect constraints before implementing a large-input approach."
+    },
+    {
+      "day": 51,
+      "title": "Small-to-large DSU label intervals",
+      "body": "A component’s covered integer-label intervals equal its label count minus the number of adjacent label pairs. When inserting x, add one interval, subtract one if x-1 exists, and subtract one if x+1 exists. Merge smaller label sets into larger sets; account for every element move and test bridging two intervals. Apply to Part 1 Q7."
+    },
+    {
+      "day": 54,
+      "title": "A thresholded permutation DAG",
+      "body": "For Part 1 Q11, feasibility increases with allowed index distance k. Process positions by increasing permutation value and query the best DP among eligible earlier-valued positions within distance k; a range-max structure supports the query. Prove the feasibility bound before binary-searching k."
+    }
+  ]
+}

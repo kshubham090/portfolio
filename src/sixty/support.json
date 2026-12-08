@@ -66,6 +66,19 @@
       "doneWhen": "You can defend the API, data model, concurrency behavior, one bottleneck, and one failure scenario without adding unnecessary infrastructure."
     },
     {
+      "id": "hld-depth",
+      "title": "SP-L3: architecture under follow-ups",
+      "summary": "L3 interview accounts describe Twitter/Uber architecture and repeated scaling questions. Prepare tradeoffs, not memorized diagrams.",
+      "topics": [
+        "Twitter feeds: fan-out, celebrity users, cache consistency and partition keys",
+        "Uber matching: location updates, ER schema, driver reservation and trip state",
+        "Capacity estimates, load balancers, API gateways, queues and hot-shard handling",
+        "Replication, consistency, timeouts, retries, idempotency and failure recovery"
+      ],
+      "exercise": "Design Twitter for 10 users, then 1,000, then 1 million. Separately draw Uber's ER diagram and prevent two riders reserving one driver. State assumptions before choosing infrastructure.",
+      "doneWhen": "You can adapt the design to changed traffic/consistency requirements and defend API, schema, concurrency, one bottleneck and one failure."
+    },
+    {
       "id": "projects",
       "title": "Projects & technical storytelling",
       "summary": "Make every project on your resume a conversation you can lead with evidence.",
@@ -126,22 +139,88 @@
   ],
   "sources": [
     {
-      "title": "SP/DSE candidate account · May 2026",
-      "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-specialist-programmer-sp-digital-specialist-engineer-dse-2026/",
-      "type": "Candidate account",
-      "note": "The account reports arrays/two pointers, LCS/knapsack-style DP, constrained graph problems, CS fundamentals, projects, and paper dry-running. It is a self-reported experience, not an official syllabus."
+      "title": "Infosys HackWithInfy 2026",
+      "url": "https://www.infosys.com/careers/hackwithinfy.html",
+      "type": "Official",
+      "note": "Official program page and linked 2026 sample questions were read. The page does not publish a solve-count-to-offer-level rule."
     },
     {
-      "title": "HackWithInfy/SP interview account",
-      "url": "https://www.geeksforgeeks.org/interview-experiences/infosys-interview-experience-for-specialist-programmer/",
-      "type": "Candidate account",
-      "note": "Reports a DP-heavy assessment and a travelling-salesperson interview problem. The page was updated in July 2025; that does not establish the interview date. The curriculum uses the standard exponential subset-DP complexity."
+      "title": "Official 2026 sample questions",
+      "url": "https://www.infosys.com/careers/hackwithinfy/2026/sample-questions_hwi.pdf",
+      "type": "Official practice PDF",
+      "note": "Four examples: Food Stamps, MSS with Swaps, Lock & Parity and Layer-Split Path. Sample labels do not establish real assessment difficulty; missing restrictions are flagged in the SP-L3 plan."
     },
     {
-      "title": "Reddit · Subarrays with distinct prime factors",
-      "url": "https://www.reddit.com/r/developersIndia/comments/qeygjd/are_the_coding_round_questions_becoming_insanely/",
-      "type": "Indexed Reddit excerpt",
-      "note": "An indexed excerpt describes a 2020–21 SP/DS assessment question about the smallest subarray whose product has at least K distinct prime factors. Full Reddit pages were blocked during research, so only the visible excerpt was used."
+      "title": "How are Infosys Specialist Programmer L1, L2 and L3 ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1um7c5b/how_are_infosys_specialist_programmer_l1_l2_and/",
+      "type": "Drive format discussion",
+      "note": "Posted campus drive information describes three questions in 180 minutes and pay levels; candidate-provided JD, not independently verified by Infosys."
+    },
+    {
+      "title": "Cleared Infosys Off-Campus Drive for Specialist ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x9tcyr/cleared_infosys_offcampus_drive_for_specialist/",
+      "type": "L1 selection account",
+      "note": "3/3 online followed by 4-question offline round; greedy/prefix, high-dimensional DP, geometry and graph DP. Interview LIP matrix, concurrency, thread-safe Singleton and SQL; confirmed L1 in OP account."
+    },
+    {
+      "title": "Infosys Specialist Programmer L3 – Interview Round ...",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1p5a2a8/infosys_specialist_programmer_l3_interview_round/",
+      "type": "L3 interview account",
+      "note": "Graph OA; live sliding window/linked list; Design Twitter scaling; OOP, DBMS and networks. Offer outcome not stated."
+    },
+    {
+      "title": "Specialist Programmer / DSE : r/infosys",
+      "url": "https://www.reddit.com/r/infosys/comments/1watq1v/infosys_oncampus_drive_experience_specialist/",
+      "type": "Shared coding account",
+      "note": "Four questions in 180 minutes including DP/XOR; later live coding. Reported scores are anecdotes, not cutoffs."
+    },
+    {
+      "title": "Finally got Specialist Programmer – L1 at Infosys ❤️",
+      "url": "https://www.reddit.com/r/infosys/comments/1wpxs32/finally_got_specialist_programmer_l1_at_infosys/",
+      "type": "L1 selection account",
+      "note": "One full plus partial OA answers; live array task, maximum tree depth, SQL joins, REST/JWT/projects. Self-reported L1 selection."
+    },
+    {
+      "title": "Infosys Specialist Programmer (L2) Interview Experience + ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qrykz8/infosys_specialist_programmer_l2_interview/",
+      "type": "L2 interview account",
+      "note": "Subsequence-sum-K coding, second-largest-salary SQL and backend/AI project discussion. Result pending."
+    },
+    {
+      "title": "Infosys SP/DSE Interview Experience (20 November, KIET ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1y1r2wx/infosys_spdse_interview_experience_20_november/",
+      "type": "Shared SP/DSE interview account",
+      "note": "Four-question OA; interval arrows/DP; live greedy sequence, paper BST/stack/window questions and SQL salary windows. Result pending."
+    },
+    {
+      "title": "Finally placed at Infosys as a Digital Specialist Engineer ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1x2f73z/finally_placed_at_infosys_as_a_digital_specialist/",
+      "type": "DSE selection account",
+      "note": "Self-reported DSE selection after two full answers in assessment and live array/tree coding. Useful counterexample to fixed solve-count tiers."
+    },
+    {
+      "title": "Infosys SPE role Upgarde from L1 to L3 on campus.. after ...",
+      "url": "https://www.reddit.com/r/infosys/comments/1qpdu5n/infosys_spe_role_upgarde_from_l1_to_l3_on_campus/",
+      "type": "L3 interview account",
+      "note": "OP reports L1-to-L3 interview upgrade; OP comment describes SQL, modified DSA, Uber architecture/ER diagram and resume depth. No confirmed L3 offer."
+    },
+    {
+      "title": "Infosys Specialist Programmer (L3) Interview Experience",
+      "url": "https://www.reddit.com/r/infosys/comments/1ra34kd/infosys_specialist_programmer_l3_interview/",
+      "type": "L3 interview account",
+      "note": "Paper/live DSA, SQL follow-ups, API/project architecture, SOLID, partitioning/sharding and rate limiting. Outcome pending; another commenter reports an L2 offer."
+    },
+    {
+      "title": "Selected as Infosys Specialist Programmer (L2) – 16 CTC",
+      "url": "https://www.reddit.com/r/developersIndia/comments/1pnsk8s/selected_as_infosys_specialist_programmer_l2_16/",
+      "type": "L2 selection account",
+      "note": "Self-reported L2 selection at 16 CTC. OP comment describes easy plus complex OA and HLD/core CS/DSA."
+    },
+    {
+      "title": "Infosys On-Campus (DSE , SP L1/L2/L3): How do you prep ...",
+      "url": "https://www.reddit.com/r/PlacementsPrep/comments/1uxan9x/infosys_oncampus_dse_sp_l1l2l3_how_do_you_prep/",
+      "type": "L3 account in comments",
+      "note": "Commenter describes two L3 panels: median of sorted arrays, DENSE_RANK, stacks, Java exceptions, SOLID, load balancer/API gateway and projects; ultimately L1. OP is a preparation question."
     }
   ],
   "method": [
@@ -151,7 +230,7 @@
     },
     {
       "title": "Use reports to choose priorities",
-      "body": "Candidate accounts guide topic coverage; the selected exercises are practice equivalents, not guaranteed repeat questions. On Reddit, check the role, hiring route, date, and OA-versus-interview context. A solve count does not guarantee a particular offer level."
+      "body": "112 Reddit threads were reviewed on 8 December 2026, including posts and available comments. Crossposts, unavailable originals, preparation questions and hiring discussions are labeled in the downloadable ledger. Detailed firsthand accounts guide priorities; they do not establish official cutoffs."
     },
     {
       "title": "Keep a progress backup",
