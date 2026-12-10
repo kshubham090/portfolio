@@ -10,10 +10,12 @@
     "preview": "vite preview",
     "sixty:build": "node scripts/build-sixty.mjs",
     "predev": "npm run sixty:build",
-    "prebuild": "npm run sixty:build",
+    "prebuild": "npm run sixty:build && npm run thermal:build",
     "test:lifeatlas": "node --test tests/lifeatlas.test.mjs",
     "test": "node --test tests/*.test.mjs",
-    "test:sixty": "node --test tests/sixty.test.mjs"
+    "test:sixty": "node --test tests/sixty.test.mjs",
+    "thermal:build": "node scripts/build-thermal.mjs",
+    "test:thermal": "npm --prefix content/thermal test"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

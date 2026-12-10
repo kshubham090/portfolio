@@ -1,0 +1,38 @@
+{
+  "machineId": "GT-01",
+  "timestamp": "2026-12-10T08:00:00Z",
+  "units": "C",
+  "readings": [
+    {
+      "sensorId": "TC-01",
+      "component": "intake",
+      "surface": 36,
+      "quality": "good"
+    },
+    {
+      "sensorId": "TC-02",
+      "component": "compressor",
+      "surface": 81,
+      "quality": "good"
+    },
+    {
+      "sensorId": "TC-03",
+      "component": "combustor",
+      "surface": 185,
+      "quality": "good"
+    },
+    {
+      "sensorId": "TC-04",
+      "component": "turbine",
+      "surface": 127,
+      "quality": "good"
+    },
+    {
+      "sensorId": "TC-05",
+      "component": "exhaust",
+      "surface": 91,
+      "quality": "good"
+    }
+  ],
+  "note": "Example values for testing the importer; replace with sensor readings."
+}

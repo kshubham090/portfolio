@@ -1,0 +1,65 @@
+import * as THREE from 'three';
+import {components} from './thermal.mjs';
+
+// Reconstructed from the supplied Gemini cutaway. These are relative dimensions,
+// not an OEM drawing. Five tagged solid assemblies share the sensor component IDs.
+export function surfaceHeat({component,selected,mode,temperature}){
+ if(temperature===null||!Number.isFinite(temperature)||mode==='off')return 0;
+ return mode==='full'||component===selected?.id||component===selected?.component||component===selected?.name||component===selected ? .82 : 0;
+}
+export function visibleHit(hits){return hits.find(h=>{if(!h.object.userData.component)return false;for(let o=h.object;o;o=o.parent)if(!o.visible)return false;return true;})||null;}
+export function buildTurbineModel(){
+ const root=new THREE.Group(),parts=components.map(c=>{const g=new THREE.Group();g.name=c.id;root.add(g);return g;}),shells=[],rotors=[],sectionRims=[],sectionBolts=[];
+ const steel=new THREE.MeshStandardMaterial({color:0x657079,metalness:.82,roughness:.51,side:THREE.DoubleSide}),dark=new THREE.MeshStandardMaterial({color:0x414b51,metalness:.8,roughness:.5}),bright=new THREE.MeshStandardMaterial({color:0x89959f,metalness:.85,roughness:.48,side:THREE.DoubleSide}),copper=new THREE.MeshStandardMaterial({color:0x685548,metalness:.82,roughness:.48});
+ const mats=[steel,dark,bright,copper];
+ const mesh=(g,geo,mat=steel,pos=[0,0,0])=>{const m=new THREE.Mesh(geo,mat);m.position.set(...pos);m.castShadow=true;m.receiveShadow=true;m.userData.component=g.name;g.add(m);return m;};
+ const box=(g,s,p,mat=steel)=>mesh(g,new THREE.BoxGeometry(...s),mat,p);
+ const cyl=(g,x,len,r1,r2=r1,mat=steel)=>{const m=mesh(g,new THREE.CylinderGeometry(r2,r1,len,64),mat,[x,0,0]);m.rotation.z=-Math.PI/2;return m;};
+ const ring=(g,x,r,t=.035,mat=bright)=>{const m=mesh(g,new THREE.TorusGeometry(r,t,8,72),mat,[x,0,0]);m.rotation.y=Math.PI/2;return m;};
+ const tube=(g,points,r=.025,mat=bright)=>mesh(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p))),40,r,6,false),mat);
+ function flange(g,x,r,count=28){const rim=ring(g,x,r,.035,steel);if(['compressor','combustor','turbine'].includes(g.name))sectionRims.push(rim);const geo=new THREE.CylinderGeometry(.026,.026,.047,6);geo.rotateZ(Math.PI/2);const bolts=new THREE.InstancedMesh(geo,dark,count),dummy=new THREE.Object3D();for(let i=0;i<count;i++){const a=i/count*Math.PI*2;dummy.position.set(x,r*Math.cos(a),r*Math.sin(a));dummy.rotation.x=a;dummy.updateMatrix();bolts.setMatrixAt(i,dummy.matrix);}bolts.userData.component=g.name;g.add(bolts);if(['compressor','combustor','turbine'].includes(g.name))sectionBolts.push(bolts);}
+ function shell(g,start,end,r,thick=.075){const points=[new THREE.Vector2(r-thick,start),new THREE.Vector2(r,start),new THREE.Vector2(r,end),new THREE.Vector2(r-thick,end),new THREE.Vector2(r-thick,start)];const m=mesh(g,new THREE.LatheGeometry(points,80,0,Math.PI*2),steel);m.rotation.z=-Math.PI/2;shells.push(m);for(const z of [-r,r]){const rail=box(g,[end-start,.11,.16],[(start+end)/2,0,z],bright);rail.userData.type='Casing split flange';const count=Math.max(3,Math.round((end-start)/.22)),geo=new THREE.CylinderGeometry(.024,.024,.065,6),fasteners=new THREE.InstancedMesh(geo,dark,count),dummy=new THREE.Object3D();for(let i=0;i<count;i++){dummy.position.set(start+.08+(end-start-.16)*i/(count-1),.07,z);dummy.updateMatrix();fasteners.setMatrixAt(i,dummy.matrix);}fasteners.userData.component=g.name;fasteners.userData.type='Split flange fasteners';g.add(fasteners);}return m;}
+ function bladeRow(g,x,hub,outer,count,twist=.4,kind='Rotor blades'){cyl(g,x,.15,hub,hub,dark);ring(g,x,hub,.025,bright);const h=outer-hub,s=new THREE.Shape();s.moveTo(-.10,0);s.bezierCurveTo(.10,h*.12,.15,h*.65,.065,h);s.lineTo(-.075,h);s.bezierCurveTo(-.04,h*.5,-.15,h*.2,-.10,0);const geo=new THREE.ExtrudeGeometry(s,{depth:.045,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:.009,bevelThickness:.008,curveSegments:5});geo.translate(0,hub,-.017);geo.rotateY(twist);const blades=new THREE.InstancedMesh(geo,bright,count),dummy=new THREE.Object3D();for(let i=0;i<count;i++){dummy.position.set(x,0,0);dummy.rotation.x=i/count*Math.PI*2;dummy.updateMatrix();blades.setMatrixAt(i,dummy.matrix);}blades.userData.component=g.name;blades.userData.type=kind;if(kind==='Rotor blades')rotors.push(blades);blades.castShadow=true;blades.receiveShadow=true;g.add(blades);}
+ const inlet=parts[0];cyl(inlet,-4.45,1.1,.38,.55,dark);const mouthPoints=[[-5.3,1.52],[-5.15,1.48],[-4.9,1.23],[-4.6,1.13],[-4.5,1.13],[-4.5,1.08],[-4.95,1.19],[-5.2,1.45],[-5.3,1.47]].map(([x,r])=>new THREE.Vector2(r,x));const mouth=mesh(inlet,new THREE.LatheGeometry(mouthPoints,88),steel);mouth.rotation.z=-Math.PI/2;flange(inlet,-4.55,1.12);ring(inlet,-5.3,1.5,.04);for(let i=0;i<6;i++){const a=i*Math.PI/3;const brace=box(inlet,[.7,.67,.06],[-4.62,.77*Math.cos(a),.77*Math.sin(a)]);brace.rotation.x=a;}
+ const compressor=parts[1];cyl(compressor,-2.9,3.12,.52,.74,dark);shell(compressor,-4.3,-1.24,1.14);for(let i=0;i<11;i++){const x=-4.15+i*.265,h=.49+i*.021;bladeRow(compressor,x,h,1.09,44+i*2,.42);flange(compressor,x,1.13,34);if(i<10)bladeRow(compressor,x+.17,h+.05,1.04,44+i*2,-.28,'Stator blades');}for(const z of [-.95,.95])box(compressor,[3.15,.095,.11],[-2.78,-.72,z],bright);
+ const chamber=parts[2];cyl(chamber,.35,2.9,.48,.48,bright);shell(chamber,-1.1,1.42,1.16);flange(chamber,-1.1,1.17);flange(chamber,1.35,1.17);for(let i=0;i<16;i++){const a=i/16*Math.PI*2,y=.95*Math.cos(a),z=.95*Math.sin(a);const can=cyl(chamber,.15,1.4,.10,.13,copper);can.userData.type='Combustor can';can.position.y=y;can.position.z=z;const cap=cyl(chamber,-.55,.16,.12,.12,dark);cap.userData.type='Fuel nozzle';cap.position.y=y;cap.position.z=z;tube(chamber,[[-.65,y,z],[-.8,y*1.28,z*1.28],[-1.45,y*1.28,z*1.28],[-1.55,.98,z*.75]],.026,copper);}
+ ring(chamber,.8,1.08,.04);tube(chamber,[[-1.8,1.34,.15],[-1.45,1.5,.18],[-.15,1.5,.18],[.1,1.25,.35],[.15,1.05,.6]],.06,copper);for(let i=0;i<9;i++)box(chamber,[.05,.04,.1],[-1.35+i*.14,1.5,.18],bright);
+ for(const [g,x]of [[compressor,-4.35],[parts[3],2.99]]){for(const dx of [-.08,.08]){const housing=ring(g,x+dx,.43,.09,dark);housing.userData.type='Journal bearing';}}
+ const turbine=parts[3];cyl(turbine,2.12,1.37,.55,.65,dark);shell(turbine,1.5,2.87,1.18);for(let i=0;i<4;i++){bladeRow(turbine,1.6+i*.30,.56,1.13,60-i*4,-.35);flange(turbine,1.61+i*.3,1.19,40);}ring(turbine,2.95,1.22,.06);
+ const exhaust=parts[4];cyl(exhaust,3.6,1.5,.64,.32,dark);const diffuser=[new THREE.Vector2(1.18,2.96),new THREE.Vector2(1.31,3.35),new THREE.Vector2(1.52,4.52),new THREE.Vector2(1.52,4.82),new THREE.Vector2(1.46,4.82),new THREE.Vector2(1.26,3.4),new THREE.Vector2(1.12,2.96)];const casing=mesh(exhaust,new THREE.LatheGeometry(diffuser,88),steel);casing.rotation.z=-Math.PI/2;for(const [x,r]of [[3.0,1.18],[3.45,1.32],[4.52,1.52],[4.82,1.52]])flange(exhaust,x,r,36);for(let i=0;i<8;i++){const a=i/8*Math.PI*2,b=box(exhaust,[1.55,.70,.065],[3.60,.87*Math.cos(a),.87*Math.sin(a)],dark);b.rotation.x=a;}ring(exhaust,4.84,1.49,.035);
+ for(const [i,x]of [[1,-3.2],[4,3.95]]){const g=parts[i];for(const z of [-.95,.95]){const pedestal=mesh(g,new THREE.CylinderGeometry(.22,.38,.92,4),steel,[x,-1.32,z]);pedestal.rotation.y=Math.PI/4;pedestal.userData.type='Mounting pedestal';box(g,[.88,.13,.8],[x,-1.77,z],bright);box(g,[.5,.20,.42],[x,-.80,z],bright);for(const dx of [-.3,.3])mesh(g,new THREE.CylinderGeometry(.04,.04,.06,6),dark,[x+dx,-1.67,z]);}}
+ for(const z of [.96,1.12])tube(parts[2],[[-3.75,-1.28,z],[-3.75,-.83,z],[-3.35,-.73,z],[-1.8,-.73,z],[-1.5,-1.28,z],[3.35,-1.28,z],[3.45,-.92,z]],.035,bright);
+ const bed=new THREE.Group();bed.name='bed';root.add(bed);
+ for(const z of [-1.28,1.28]){const m=mesh(bed,new THREE.BoxGeometry(10.7,.16,.19),dark,[-.1,-1.8,z]);m.userData.type='Base frame beam';}
+ for(const x of [-5,-3.3,-1.6,.2,2,3.8,5]){const m=mesh(bed,new THREE.BoxGeometry(.15,.14,2.75),steel,[x,-1.88,0]);m.userData.type='Base crossmember';}
+ const catalog=[];const counts=new Map();
+ for(const p of [...parts,bed])p.traverse(o=>{if(!o.isMesh)return;if(p===bed)o.userData.component=components.reduce((a,c)=>Math.abs(c.meshX-o.position.x)<Math.abs(a.meshX-o.position.x)?c:a).id;const geo=o.geometry,type=o.userData.type|| (o.isInstancedMesh?(geo.type==='ExtrudeGeometry'?'Rotor blades':'Flange fasteners'):geo.type==='TubeGeometry'?'Pipework':geo.type==='TorusGeometry'?'Flange ring':geo.type==='LatheGeometry'?'Casing section':geo.type==='CylinderGeometry'?(geo.parameters.radiusTop<.08?'Mounting fastener':'Shaft / drum section'):geo.type==='BoxGeometry'?'Frame / support':'Machined surface');const key=p.name+type,n=(counts.get(key)||0)+1;counts.set(key,n);const id=p.name+'-'+catalog.length;const label=type+' '+n;o.userData.partId=id;o.userData.label=label;catalog.push({id,component:o.userData.component,type,label,count:o.isInstancedMesh?o.count:1,object:o});});
+ function isolate(id){for(const item of catalog)item.object.visible=!id||item.id===id;bed.visible=!id||catalog.find(p=>p.id===id)?.object.parent===bed;}
+ const initial=parts.map(p=>p.position.clone());
+ root.updateMatrixWorld(true);
+ const transforms=catalog.map(item=>{const o=item.object,center=new THREE.Box3().setFromObject(o).getCenter(new THREE.Vector3());let instances=null;if(o.isInstancedMesh){instances=[];for(let i=0;i<o.count;i++){const m=new THREE.Matrix4();o.getMatrixAt(i,m);instances.push(m);}}o.userData.detailOffset=new THREE.Vector3();return {o,base:o.position.clone(),scale:o.scale.clone(),center,instances,type:item.type,component:item.component,index:catalog.indexOf(item)};});
+ const scratch=new THREE.Matrix4(),position=new THREE.Vector3();
+ function detailPose(amount){for(const t of transforms){const {o,base,scale,center,instances,type,component,index}=t;o.position.copy(base);o.scale.copy(scale);const axis=components.find(c=>c.id===component).meshX;
+ if(type.startsWith('Base'))o.position.y-=amount*6;
+ else {
+ o.position.x+=(center.x-axis)*amount*1.8;
+ if(type==='Casing section'){if(['intake','exhaust'].includes(component))o.position.x+=(component==='intake'?-1:1)*amount*2.2;else o.position.y-=amount*3.2;}
+ else if(type==='Casing split flange'||type==='Split flange fasteners')o.position.y-=amount*3.2;
+ else if(type==='Pipework')o.position.z+=amount*(2.3+(index%13)*.14);
+ else if(type==='Frame / support'||type==='Mounting pedestal'||type==='Mounting fastener')o.position.y-=amount*4.5;
+ else if(type==='Flange ring'){o.scale.x*=1+amount*.7;o.scale.y*=1+amount*.7;}
+ else if(type==='Shaft / drum section'&&Math.hypot(base.y,base.z)>.6){o.position.y+=base.y*amount*.75;o.position.z+=base.z*amount*.75;}
+ }
+ o.userData.detailOffset.copy(o.position).sub(base);
+ if(instances){for(let i=0;i<instances.length;i++){scratch.copy(instances[i]);position.setFromMatrixPosition(scratch);if(type.includes('blades')){const a=i/instances.length*Math.PI*2;position.y+=Math.cos(a)*amount*.55;position.z+=Math.sin(a)*amount*.55;}else if(type!=='Split flange fasteners'){position.y*=1+amount*.7;position.z*=1+amount*.7;}scratch.setPosition(position);o.setMatrixAt(i,scratch);}o.instanceMatrix.needsUpdate=true;o.computeBoundingBox();o.computeBoundingSphere();}}
+ }
+ function placeAssemblies(amount){parts.forEach(p=>p.position.set(0,0,0));root.updateMatrixWorld(true);const bounds=parts.map(p=>new THREE.Box3().setFromObject(p)),widths=bounds.map(b=>b.max.x-b.min.x),total=widths.reduce((a,b)=>a+b,0)+.85*(parts.length-1);let cursor=-total/2;for(let i=0;i<parts.length;i++){const target=cursor-bounds[i].min.x;parts[i].position.x=target*amount;cursor+=widths[i]+.85;}root.updateMatrixWorld(true);}
+ function spin(angle){for(const o of rotors)o.rotation.x=angle;root.updateMatrixWorld(true);}
+
+ function pose(separation=0,cutaway=true){detailPose(separation);
+ for(const rim of sectionRims){if(cutaway&&!rim.userData.full){rim.userData.full=rim.geometry;const p=rim.geometry.parameters;rim.geometry=new THREE.TorusGeometry(p.radius,p.tube,p.radialSegments,p.tubularSegments,Math.PI);rim.geometry.rotateZ(Math.PI);}else if(!cutaway&&rim.userData.full){rim.geometry.dispose();rim.geometry=rim.userData.full;rim.userData.full=null;}}
+ if(cutaway){const m=new THREE.Matrix4(),v=new THREE.Vector3();for(const bolts of sectionBolts){for(let i=0;i<bolts.count;i++){bolts.getMatrixAt(i,m);v.setFromMatrixPosition(m);if(v.y>0){m.scale(new THREE.Vector3(0,0,0));bolts.setMatrixAt(i,m);}}bolts.instanceMatrix.needsUpdate=true;}}
+ placeAssemblies(separation);for(const m of shells){if(cutaway){const geo=m.geometry;if(geo.type==='LatheGeometry'){const {points,segments}=geo.parameters;if(geo.parameters.phiLength>Math.PI*1.95){const next=new THREE.LatheGeometry(points,segments,0,Math.PI);m.userData.closedGeometry=geo;m.geometry=next;}}}else if(m.userData.closedGeometry){m.geometry.dispose();m.geometry=m.userData.closedGeometry;m.userData.closedGeometry=null;}}root.updateMatrixWorld(true);}
+ pose(0,true);
+ return {root,parts,bed,shells,materials:mats,pose,spin,catalog,isolate};
+}

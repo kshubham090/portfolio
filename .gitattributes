@@ -1,0 +1,3 @@
+
+# Generated Three.js shaders contain upstream GLSL whitespace.
+public/thermal/app.bundle.js linguist-generated=true -diff whitespace=-trailing-space,-space-before-tab

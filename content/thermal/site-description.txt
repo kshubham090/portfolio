@@ -1,0 +1,30 @@
+THERMAL — GT–01 GAS TURBINE INSPECTION
+
+This page demonstrates how a machine-intelligence workstation can connect a physical turbine view with thermal diagnostics, maintenance planning and human heat-exposure review. The machine is a visible-feature reconstruction of the original Gemini reference, with independently selectable assemblies and detailed mesh groups. It is not a dimensioned CAD model of hidden parts.
+
+COMMAND RIBBON
+GT–01 operating state, gross load in MW, illustrative efficiency, EGT spread, alert count and approach status. Select simulation, live stream or historian. Import CSV and Export packet are the primary data actions.
+
+MACHINE WORKSPACE
+Drag the 3D turbine to rotate; zoom; use Side or Reset view. Cutaway and cut depth expose internals. Separate parts moves assemblies and smaller blade/fastener groups outward. Search a reconstructed component to focus or isolate it; Show all restores the assembly. Surface/internal heat or baseline deviation appears on the curved machine geometry, in full or near the hover point. Reference and Component show the original Gemini images with transparent backgrounds.
+
+RUNNING AND THERMAL CONTROLS
+Start and stop drive the rotor, load and first-order heating/cooling. Load, ambient intake temperature and cooling rate affect the thermal state and modeled body exposure. This is simulated operation, not remote control of a plant. Recorded/live modes disable these controls.
+
+DIAGNOSTICS
+The 16-sector EGT polar diagram displays mean and spread, cold sectors, hot streaks and suspect isolated probes. Select a sector to clock the camera around the combustor. Signal validation compares neighboring sectors and the expected load curve. Causal bars rank inlet restriction, compressor discharge drift and EGT imbalance as relative model scores. They are not validated fault probabilities.
+
+MAINTENANCE
+Selected-component condition uses configurable warning/critical limits. An illustrative creep model integrates elapsed thermal/vibration history from an explicitly assumed damage baseline, then compares estimated remaining hours and an assumed interval with the next planned outage. Selected reconstructed subassemblies have their own identity in a sample fault/borescope log showing prior dates, causes and corrective actions. Original machine overview and component readings remain available.
+
+HUMAN SAFETY
+An optional body picture-in-picture and spatial perimeter show modeled heat exposure. The safety tab shows a simplified indoor WBGT estimate, inspection dwell, radiant flux and approach radius. The original mannequin supports curved hover heat and a full overview. Distance changes exposure. A Newton cooling countdown estimates time until the peak casing reaches 50°C. The physical LOTO checklist records isolation/locks/zero energy/independent temperature measurement; it does not certify completion or authorize access.
+
+INCIDENT TIMELINE
+Replay three synthetic incidents: partial clog of fuel nozzle 4, a 46°C hot-day 105% load surge, and emergency trip with soak-back cooling. Play/pause, scrub and choose 0.25×/1×/4×. Anomaly markers focus and partially separate the relevant assembly. Machine heat, polar plot, causal scores, history and safety use the same selected frame.
+
+DATA AND EXPORT
+Drop or import a timestamped CSV. Review automatic mappings, correct them, and load the full history into the timeline. A downloadable 73-record sample provides all canonical channels. Missing, bad or stale channels remain unavailable. JSON snapshots/histories and a WebSocket gateway remain supported. Export packet embeds the current model snapshot, telemetry, diagnostic and maintenance results and LOTO review in a printable report or downloadable HTML.
+
+SCOPE
+No real plant sensors or maintenance database is connected by default. Simulations, thresholds, RUL and EHS outputs are clearly marked as illustrative or uncalibrated. Real deployment to industrial equipment requires engineering validation, measured safety inputs, calibrated machine geometry and an authorized equipment-control system.
