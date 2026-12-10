@@ -4243,7 +4243,7 @@ vMachinePosition=(modelMatrix*machinePosition).xyz;`),J.fragmentShader=`varying 
  float angleSector=mod(atan(fieldPosition.z,fieldPosition.y)+6.2831853,6.2831853)/6.2831853*16.;int si=int(floor(angleSector));float sf=fract(angleSector);int sj=si==15?0:si+1;float sectorOffset=mix(sectorDelta[si],sectorDelta[sj],sf);temperature+=sectorActive*sectorOffset*smoothstep(-1.2,1.,fieldPosition.x);
  float variation=.97+.03*sin(fieldPosition.x*12.+fieldPosition.y*8.)*sin(fieldPosition.z*13.);
  float heatAmount=temperature<-9000.?0.:influence*.78;
- 
+
  `),J.fragmentShader=J.fragmentShader.replace("#include <opaque_fragment>",`float illumination=clamp(dot(outgoingLight,vec3(.2126,.7152,.0722))*.9,.18,1.);
  vec3 palette=thermalDeviation>.5?(temperature<0.?mix(vec3(.04,.72,.82),vec3(.45,.48,.52),clamp(1.+temperature/3.,0.,1.)):mix(vec3(.45,.48,.52),vec3(.94,.18,.18),clamp(temperature/3.,0.,1.))):thermalPalette((temperature-thermalRange.x)/(thermalRange.y-thermalRange.x));
  vec3 thermographicColor=pow(palette,vec3(2.2))*illumination*variation;
