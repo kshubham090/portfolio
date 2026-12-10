@@ -111,3 +111,17 @@ npm run test:sixty
 npm test
 npm run build
 ```
+
+
+## Thermal turbine inspection
+
+`/thermal/` is a separate interactive GT–01 demonstration. Its rotatable reconstruction supports cutaway, component separation, curved thermal inspection and part focus/isolation. A normalized frame drives EGT diagnostics, three incident timelines, maintenance estimates, modeled human heat exposure and a local printable inspection packet. Imported CSV/JSON data stays in the browser; no physical machinery is controlled. Model coefficients, sample maintenance records and safety limitations are labeled in the UI.
+
+`content/thermal/` holds the source and a separate locked Three.js/GSAP/Zod/esbuild package. `scripts/build-thermal.mjs` installs that isolated package when absent, rebuilds its standalone bundle and copies only the 21 runtime files to `public/thermal/`, with SHA256 hashes in `manifest.json`. The portfolio prebuild runs this alongside the existing Sixty build. The Vercel prefix routes precede the SPA fallback; existing functions and portfolio routes remain unchanged.
+
+```sh
+npm run thermal:build
+npm run test:thermal
+npm test
+npm run build
+```

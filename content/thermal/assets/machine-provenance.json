@@ -1,0 +1,7 @@
+{
+  "original": "turbine.webp",
+  "editModel": "gpt-image-2.5-sunburst",
+  "provider": "Azure AI Foundry",
+  "method": "Registered Sunburst alpha matte applied to original Gemini RGB; original machine RGB unchanged. Boundary white fringe removed in alpha only.",
+  "prompt": "Use case: background-extraction\nEdit target: the supplied original Gemini turbine image.\nRemove only the studio background, floor shadow, and every patch of background visible THROUGH the machine, including gaps between supports, pipes, legs, and base rails. Output an actual transparent alpha background and transparent internal gaps. Preserve the exact machine, all original pixels of its metal, textures, bolts, blade rows, pipes, proportions, camera angle, and framing. Do not redraw, simplify, add, smooth, stylize, or change any component. Remove white edge fringes. No checkerboard baked into the image. No text or watermark.\n"
+}

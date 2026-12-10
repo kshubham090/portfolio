@@ -5,9 +5,17 @@
     "api/lifeatlas.ts": { "includeFiles": "content/lifeatlas/**" }
   },
   "redirects": [
+    { "source": "/thermal", "destination": "/thermal/", "permanent": false },
     { "source": "/resume", "destination": "/Shubham_Gupta_AI_Software_Engineer_Resume.pdf", "permanent": false }
   ],
   "headers": [
+    {
+      "source": "/thermal/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "same-origin" }
+      ]
+    },
     {
       "source": "/for-lifeatlas",
       "headers": [
@@ -53,6 +61,8 @@
     }
   ],
   "rewrites": [
+    { "source": "/thermal/", "destination": "/thermal/index.html" },
+    { "source": "/thermal/(.*)", "destination": "/thermal/$1" },
     { "source": "/api/(.*)", "destination": "/api/$1" },
     { "source": "/research/f1-lap-time-pitstop-prediction", "destination": "/paper-f1.html" },
     { "source": "/research/vayas-age-stratified-asr", "destination": "/paper-vayas.html" },
