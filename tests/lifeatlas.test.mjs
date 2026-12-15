@@ -48,7 +48,7 @@ async function fixture(t, options = {}) {
   return { origin, clock, root, failures, get: (path, init) => fetch(origin + path, init) };
 }
 
-test('server clock permits exactly the shared seven-day interval', async t => {
+test('legacy releases retain their original seven-day interval', async t => {
   const f = await fixture(t);
   for (const [now, status] of [
     ['2026-12-08T11:59:59.999Z', 410],
@@ -64,6 +64,38 @@ test('server clock permits exactly the shared seven-day interval', async t => {
     const body = await r.text();
     assert.equal(body.includes('Approved active preview'), status === 200);
     if (status === 410) assert.equal(body, EXPIRED);
+  }
+});
+
+test('an extended release shares one cutoff across the notice, page, assets and status', async t => {
+  const expiresAt = '2027-01-05T18:30:00.000Z'; // Midnight on 6 January in India.
+  const release = { activatedAt: '2026-12-08T12:00:00.000Z', expiresAt };
+  const f = await fixture(t, { release });
+  for (const [now, active] of [
+    ['2026-12-08T11:59:59.999Z', false],
+    [release.activatedAt, true],
+    ['2026-12-15T12:00:00.000Z', true],
+    ['2027-01-05T18:29:59.999Z', true],
+    [expiresAt, false],
+    ['2027-01-05T18:30:00.001Z', false],
+  ]) {
+    f.clock.now = Date.parse(now);
+    const page = await f.get('/for-lifeatlas');
+    assert.equal(page.status, active ? 200 : 410, now);
+    const html = await page.text();
+    if (active) assert.ok(html.includes(`data-expires-at="${expiresAt}"`), now);
+    else assert.equal(html, EXPIRED);
+    assert.equal((await f.get('/for-lifeatlas/assets/site.js')).status, active ? 200 : 410, now);
+    assert.deepEqual(await (await f.get('/api/lifeatlas?status=1')).json(), { active }, now);
+  }
+});
+
+test('an invalid explicit deadline closes the preview', async t => {
+  const activatedAt = '2026-12-08T12:00:00.000Z';
+  for (const expiresAt of [null, '', '2027-02-30T18:30:00.000Z', '2027-01-05', activatedAt, '2026-12-07T12:00:00.000Z']) {
+    const f = await fixture(t, { release: { activatedAt, expiresAt } });
+    assert.equal((await f.get('/for-lifeatlas')).status, 410);
+    assert.deepEqual(await (await f.get('/api/lifeatlas?status=1')).json(), { active: false });
   }
 });
 
