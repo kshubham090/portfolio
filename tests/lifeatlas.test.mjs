@@ -139,6 +139,23 @@ test('missing, malformed and impossible activation values fail closed', async t 
   }
 });
 
+test('portal deep links share the homepage cutoff, directives and asset gate', async t => {
+  const f = await fixture(t);
+  for (const page of ['portal', 'portal/', 'portal/today', 'portal/journey', 'portal/training', 'portal/passport', 'portal/care-team/']) {
+    for (const path of ['/for-lifeatlas/' + page, '/api/lifeatlas?asset=' + page]) {
+      const r = await f.get(path);
+      assert.equal(r.status, 200, path);
+      assert.ok((await r.text()).includes(ACTIVE.split('</body>')[0]));
+      assert.match(r.headers.get('x-robots-tag'), /noindex/);
+    }
+  }
+  assert.equal((await f.get('/for-lifeatlas/portal/missing')).status, 404);
+  f.clock.now = Date.parse('2026-12-15T12:00:00.000Z');
+  const expired = await f.get('/for-lifeatlas/portal/today');
+  assert.equal(expired.status, 410);
+  assert.equal(await expired.text(), EXPIRED);
+});
+
 test('client dates, cookies and activation query arguments cannot reopen the preview', async t => {
   const f = await fixture(t, { now: '2026-12-15T12:00:00.000Z' });
   const r = await f.get('/for-lifeatlas?activatedAt=2099-01-01&now=2026-12-08&active=true', { headers: { date: 'Tue, 08 Dec 2026 12:00:00 GMT', cookie: 'active=true; activatedAt=2099', 'x-now': '1796731200000' } });
