@@ -1,0 +1,255 @@
+.home:has(.horizon) {
+  background: linear-gradient(to bottom, white 98%, #f7f8fa 100%);
+}
+.home .faq-section {
+  position: relative;
+}
+.horizon {
+  position: relative;
+  isolation: isolate;
+  color: white;
+  background: #f7f8fa;
+  font-family: Outfit, sans-serif;
+}
+.horizon-scene,
+.horizon-scene > * {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.horizon-scene {
+  overflow: hidden;
+  isolation: isolate;
+  z-index: -1;
+}
+.horizon-scene img {
+  object-fit: cover;
+  object-position: 50% 64%;
+  filter: saturate(0.8) contrast(0.95) brightness(1.04);
+}
+.sky-wash {
+  background: rgba(74, 119, 168, 0.14);
+  mix-blend-mode: color;
+}
+.sun-bloom {
+  background: radial-gradient(
+    circle at 62% 30%,
+    rgba(255, 246, 218, 0.68) 0%,
+    rgba(255, 223, 148, 0.24) 34%,
+    transparent 68%
+  );
+  mix-blend-mode: screen;
+}
+.sun-rays {
+  background: conic-gradient(
+    from 132deg at 62% 30%,
+    transparent 0 22deg,
+    #ffedba 23deg,
+    transparent 28deg 39deg,
+    #fff7d8 40deg,
+    transparent 44deg 60deg,
+    #fff3cc 61deg,
+    transparent 66deg
+  );
+  opacity: 0.14;
+  mix-blend-mode: screen;
+}
+.horizon-scene .sky-dissolve {
+  background: linear-gradient(
+    180deg,
+    #f7f8fa 0%,
+    rgba(247, 248, 250, 0.78) 22%,
+    rgba(247, 248, 250, 0) 45%
+  );
+  height: 85%;
+}
+.meadow-scrim {
+  background: linear-gradient(
+    0deg,
+    rgba(12, 20, 32, 0.82) 0%,
+    rgba(12, 20, 32, 0.42) 52%,
+    transparent 100%
+  );
+}
+.horizon-inner {
+  max-width: 1260px;
+  margin: auto;
+  padding: clamp(250px, 30vw, 510px) max(24px, 4vw) clamp(24px, 4vw, 56px);
+  display: grid;
+  gap: 18px;
+  justify-items: stretch;
+}
+.horizon-expand,
+.horizon-lightbox button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(12, 24, 34, 0.72);
+  color: white;
+  border: 1px solid #ffffff66;
+  border-radius: 999px;
+  padding: 11px 16px;
+}
+.horizon-expand {
+  justify-self: end;
+}
+.horizon-glass {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 36px;
+  padding: clamp(24px, 4vw, 56px);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: 0 12px 40px #0b161826;
+}
+.horizon-cta > .brand img {
+  width: 125px;
+  filter: brightness(0) invert(1);
+}
+.horizon-cta h2 {
+  max-width: 15ch;
+  color: white;
+  margin: 18px 0 24px;
+  font-weight: 500;
+  font-size: clamp(32px, 4.15vw, 60px);
+  line-height: 1.04;
+}
+.horizon-join {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  border-radius: 999px;
+  background: white;
+  color: #111315;
+  padding: 13px 19px;
+}
+.horizon nav {
+  display: grid;
+  gap: 10px;
+  align-content: end;
+}
+.horizon nav a {
+  display: flex;
+  min-height: 32px;
+  align-items: center;
+  gap: 8px;
+}
+.horizon a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.horizon-credit {
+  grid-column: 1/-1;
+  display: flex;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  border-top: 1px solid #ffffff49;
+  padding-top: 18px;
+  font-size: 0.87rem;
+}
+.horizon-credit span {
+  margin-right: auto;
+}
+.horizon-lightbox {
+  max-width: 95vw;
+  max-height: 95dvh;
+  border: 0;
+  background: transparent;
+  color: white;
+  padding: 0;
+}
+.horizon-lightbox::backdrop {
+  background: #0a1219ed;
+}
+.horizon-lightbox img {
+  display: block;
+  max-width: min(92vw, 1280px);
+  max-height: 78dvh;
+  object-fit: contain;
+  margin: auto;
+}
+.horizon-lightbox figcaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 2px;
+}
+@media (max-width: 620px) {
+  .horizon-inner {
+    padding: 245px 15px 20px;
+    gap: 10px;
+  }
+  .horizon-glass {
+    grid-template-columns: 1fr;
+    gap: 19px;
+    padding: 22px;
+  }
+  .horizon nav {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+  }
+  .horizon-credit {
+    display: grid;
+    gap: 9px;
+  }
+  .horizon-scene img {
+    object-position: center 46%;
+    height: 62%;
+    object-fit: cover;
+  }
+  .horizon-scene {
+    background: #263b34;
+  }
+  .horizon-scene .meadow-scrim {
+    background: linear-gradient(
+      to bottom,
+      transparent 18%,
+      rgba(12, 20, 32, 0.12) 34%,
+      rgba(12, 20, 32, 0.85) 62%,
+      #132329 88%
+    );
+  }
+  .horizon-scene .sky-dissolve {
+    height: 62%;
+  }
+}
+
+/* Keep the train above the glass and carry the meadow colour down behind it. */
+@media (min-width: 621px) {
+  .horizon-scene {
+    --landscape-height: clamp(360px, 44vw, 720px);
+    background: #32463e;
+  }
+  .horizon-scene img,
+  .horizon-scene .sky-wash,
+  .horizon-scene .sun-bloom,
+  .horizon-scene .sun-rays {
+    height: var(--landscape-height);
+  }
+  .horizon-scene img {
+    object-position: 50% 74%;
+  }
+  .horizon-scene:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--landscape-height);
+    background: linear-gradient(to bottom, transparent 75%, #32463e 100%);
+    z-index: -1;
+  }
+  .horizon-scene img {
+    mask-image: linear-gradient(to bottom, #000 76%, transparent 100%);
+  }
+  .horizon-inner {
+    padding-top: clamp(275px, 32vw, 525px);
+  }
+}
